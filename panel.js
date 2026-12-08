@@ -242,7 +242,9 @@
         }
 
         Promise.allSettled([
-            window.RehabTrackApi.solicitar(endpoint).then(actualizarPanel),
+            window.RehabTrackApi.solicitar(
+                `${endpoint}/profesional/${encodeURIComponent(idProfesional)}`,
+            ).then(actualizarPanel),
             window.RehabTrackApi.solicitar(
                 `${endpointRutinasActivas}/${encodeURIComponent(idProfesional)}/activas`,
             )

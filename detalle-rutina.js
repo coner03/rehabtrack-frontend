@@ -183,6 +183,14 @@
         }
     }
 
+    function formatearFrecuencia(valor) {
+        const numero = Number(valor);
+        if (Number.isInteger(numero) && numero > 0) {
+            return `${numero} ${numero === 1 ? "vez" : "veces"} al día`;
+        }
+        return typeof valor === "string" ? valor.trim() : "";
+    }
+
     function mostrarRutina(rutina, idProfesional) {
         if (!rutina || typeof rutina !== "object") {
             throw new Error("La API devolvió un detalle de rutina no válido.");
@@ -215,9 +223,10 @@
             typeof codigoPaciente === "string" && codigoPaciente.trim()
                 ? codigoPaciente.trim()
                 : "Código de paciente no disponible";
+        const textoFrecuencia = formatearFrecuencia(frecuencia);
         elementos.frecuencia.textContent =
-            typeof frecuencia === "string" && frecuencia.trim()
-                ? frecuencia.trim()
+            textoFrecuencia
+                ? textoFrecuencia
                 : "Sin dato";
         elementos.duracion.textContent = obtenerDuracion(rutina);
         elementos.estadoBadge.textContent =
@@ -235,8 +244,8 @@
                 : "No hay medicamentos registrados para esta rutina.";
 
         elementos.badgeFrecuencia.textContent =
-            typeof frecuencia === "string" && frecuencia.trim()
-                ? frecuencia.trim()
+            textoFrecuencia
+                ? textoFrecuencia
                 : "Frecuencia no disponible";
         mostrarProgreso(rutina);
         mostrarEjercicios(rutina);

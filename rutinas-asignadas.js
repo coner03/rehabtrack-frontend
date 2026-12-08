@@ -153,9 +153,13 @@
             principal: inicio && fin
                 ? `${inicio} – ${fin}`
                 : inicio || fin || "Sin fecha disponible",
-            frecuencia: typeof frecuencia === "string" && frecuencia.trim()
-                ? frecuencia.trim()
-                : "",
+            frecuencia: (() => {
+                const numero = Number(frecuencia);
+                if (Number.isInteger(numero) && numero > 0) {
+                    return `${numero} ${numero === 1 ? "vez" : "veces"} al día`;
+                }
+                return typeof frecuencia === "string" ? frecuencia.trim() : "";
+            })(),
         };
     }
 
@@ -547,7 +551,11 @@
             return;
         }
 
-        window.RehabTrackApi.solicitar(endpoint)
+        const idProfesionalSesion = window.RehabTrackApi.obtenerIdUsuario();
+        const rutaRutinas = idProfesionalSesion
+            ? `${endpoint}/profesional/${encodeURIComponent(idProfesionalSesion)}`
+            : endpoint;
+        window.RehabTrackApi.solicitar(rutaRutinas)
             .then(actualizarRutinas)
             .catch((error) => {
                 if (!window.RehabTrackApi.obtenerToken()) {
