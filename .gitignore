@@ -1,0 +1,7 @@
+BackendRehabtrack/
+.vscode/
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+public/Reporte_tecnico_RehabTrack.pdf

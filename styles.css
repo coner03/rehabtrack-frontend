@@ -1,0 +1,653 @@
+:root {
+    color-scheme: light;
+    --azul-principal: #123f62;
+    --azul-profundo: #103a5b;
+    --verde-principal: #00877e;
+    --verde-brillante: #13c5ba;
+    --color-texto: #153b58;
+    --color-secundario: #71879a;
+    --color-borde: #dce6ec;
+    --color-fondo: #ffffff;
+    --fuente-principal: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-principal);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.disposicion-autenticacion {
+    display: grid;
+    grid-template-columns: minmax(360px, 41.3%) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.disposicion-registro {
+    grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr);
+}
+
+.contenedor-panel-lateral {
+    min-width: 0;
+}
+
+.aviso-panel {
+    margin: 0;
+    padding: 18px;
+    background: #fff4f2;
+    color: #8a2c20;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.panel-lateral {
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    padding: clamp(24px, 3.4vw, 52px);
+    background:
+        radial-gradient(ellipse at 9% 92%, rgba(12, 132, 145, .2), transparent 34%),
+        var(--azul-principal);
+    color: #ffffff;
+}
+
+.contenedor-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.tarjeta-logotipo {
+    display: flex;
+    width: 138px;
+    height: 104px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.imagen-logotipo,
+.imagen {
+    display: block;
+    width: 100%;
+}
+
+.imagen-logotipo img {
+    display: block;
+    width: 100%;
+    max-height: 80px;
+    object-fit: contain;
+}
+
+.etiqueta-salud {
+    position: relative;
+    padding-left: 15px;
+    color: #d3e2ec;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.etiqueta-salud::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--verde-brillante);
+    content: "";
+}
+
+.contenido-presentacion {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    margin-top: clamp(22px, 3vh, 38px);
+}
+
+.contenido-presentacion h1 {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 650;
+    letter-spacing: -.035em;
+    line-height: 1.13;
+}
+
+.contenido-presentacion > p {
+    max-width: 440px;
+    margin: 16px 0 0;
+    color: #c3d5e1;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.tarjeta-presentacion {
+    position: relative;
+    min-height: 200px;
+    flex: 1;
+    overflow: hidden;
+    margin: 22px 0 16px;
+    border-radius: 18px;
+    background: #d7e4e6;
+}
+
+.imagen,
+.imagen img {
+    width: 100%;
+    height: 100%;
+}
+
+.imagen img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    min-height: 200px;
+    object-fit: cover;
+}
+
+.insignia-flotante {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .97);
+    color: var(--color-texto);
+}
+
+.icono-insignia {
+    flex: 0 0 auto;
+    font-size: 22px;
+}
+
+.insignia-flotante strong,
+.insignia-flotante small {
+    display: block;
+}
+
+.insignia-flotante strong {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.insignia-flotante small {
+    margin-top: 3px;
+    color: var(--color-secundario);
+    font-size: 11px;
+}
+
+.pie-presentacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    color: #e2edf2;
+    font-size: 12px;
+}
+
+.panel-autenticacion {
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    padding: 24px clamp(28px, 5vw, 76px);
+    background: #ffffff;
+}
+
+.navegacion-superior {
+    display: flex;
+    min-height: 28px;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+.enlace-superior {
+    color: var(--azul-profundo);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contenedor-formulario {
+    width: min(100%, 600px);
+    margin: auto;
+    padding: 18px 0;
+}
+
+.formulario-registro {
+    max-width: 720px;
+}
+
+.encabezado-registro h1 {
+    margin: 0 0 8px;
+    color: var(--azul-principal);
+    font-size: clamp(28px, 2.4vw, 36px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.encabezado-registro p {
+    margin: 0 0 22px;
+}
+
+.etiqueta-formulario {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--verde-principal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.icono-estetoscopio {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: #e6f7f4;
+    font-size: 26px;
+    place-items: center;
+}
+
+.encabezado-formulario h2 {
+    margin: 0;
+    color: var(--azul-principal);
+    font-size: clamp(30px, 2.5vw, 37px);
+    font-weight: 500;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+}
+
+.encabezado-formulario p {
+    margin: 9px 0 24px;
+    color: var(--color-secundario);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+#formulario-ingreso,
+#formulario-registro {
+    display: grid;
+    gap: 16px;
+}
+
+#formulario-ingreso[hidden],
+#formulario-registro[hidden] {
+    display: none;
+}
+
+.grupo-campo {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+}
+
+.grupo-campo label {
+    color: #20445f;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.contenedor-campo {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+}
+
+.contenedor-campo input {
+    width: 100%;
+    min-width: 0;
+    height: 49px;
+    padding: 0 46px 0 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: var(--color-texto);
+    font-size: 14px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.contenedor-campo select {
+    width: 100%;
+    min-width: 0;
+    height: 49px;
+    padding: 0 40px 0 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: var(--color-texto);
+    font: inherit;
+}
+
+.contenedor-campo input::placeholder {
+    color: #9aabba;
+    opacity: 1;
+}
+
+.contenedor-campo input:focus {
+    border-color: #52b9b0;
+    box-shadow: 0 0 0 3px rgba(0, 135, 126, .1);
+}
+
+.icono-campo {
+    position: absolute;
+    right: 12px;
+    display: grid;
+    width: 28px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    color: #8196a6;
+    font-size: 17px;
+}
+
+button.icono-campo {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.alternar-contrasena:focus-visible,
+.boton-principal:focus-visible,
+.boton-secundario:focus-visible,
+.recuperar-contrasena:focus-visible,
+.tarjeta-logotipo:focus-visible {
+    outline: 3px solid rgba(0, 135, 126, .25);
+    outline-offset: 3px;
+}
+
+.opciones-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.recordar-sesion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-secundario);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.recordar-sesion input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--verde-principal);
+}
+
+.recuperar-contrasena {
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--verde-principal);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.recuperar-contrasena:hover {
+    text-decoration: underline;
+}
+
+.boton-principal,
+.boton-secundario {
+    display: flex;
+    width: 100%;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.boton-principal {
+    background: var(--verde-principal);
+    color: #ffffff;
+}
+
+.boton-principal:hover {
+    background: #00766e;
+}
+
+.boton-secundario {
+    border-color: var(--color-borde);
+    background: #ffffff;
+    color: #174561;
+}
+
+.boton-secundario:hover {
+    border-color: #9fc9c7;
+    background: #f7fbfb;
+}
+
+.enlace-boton {
+    text-decoration: none;
+}
+
+.boton-principal:active,
+.boton-secundario:active {
+    transform: translateY(1px);
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 16px;
+    color: #8194a3;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.separador::before,
+.separador::after {
+    height: 1px;
+    flex: 1;
+    background: #e4ebef;
+    content: "";
+}
+
+.mensaje-formulario {
+    min-height: 0;
+    margin: 10px 0 0;
+    color: #637d8e;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.mensaje-formulario:empty {
+    display: none;
+}
+
+.mensaje-error {
+    color: #b42318;
+}
+
+.ayuda-contrasena {
+    margin: -2px 0 0;
+    color: var(--color-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.campos-registro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 2px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+
+.enlace-inicio {
+    margin: 18px 0 0;
+    color: var(--color-secundario);
+    font-size: 13px;
+    text-align: center;
+}
+
+.enlace-inicio a {
+    color: var(--verde-principal);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.enlace-inicio a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .disposicion-autenticacion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .disposicion-registro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel-lateral {
+        min-height: 0;
+        padding: 28px clamp(22px, 6vw, 44px);
+    }
+
+    .contenedor-panel-lateral .panel-lateral {
+        min-height: 0;
+    }
+
+    .tarjeta-logotipo {
+        width: 120px;
+        height: 86px;
+    }
+
+    .contenido-presentacion {
+        margin-top: 24px;
+    }
+
+    .tarjeta-presentacion {
+        min-height: 240px;
+        max-height: 360px;
+        flex: none;
+    }
+
+    .pie-presentacion {
+        margin-top: 2px;
+    }
+
+    .panel-autenticacion {
+        min-height: 620px;
+        min-height: 38rem;
+        padding: 24px clamp(22px, 6vw, 44px);
+    }
+
+    .contenedor-formulario {
+        margin: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel-lateral {
+        padding: 22px;
+    }
+
+    .contenido-presentacion h1 {
+        font-size: clamp(27px, 8vw, 36px);
+    }
+
+    .tarjeta-presentacion {
+        min-height: 210px;
+    }
+
+    .insignia-flotante {
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        padding: 10px;
+    }
+
+    .panel-autenticacion {
+        min-height: 600px;
+        padding: 22px;
+    }
+
+    .campos-registro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .opciones-formulario {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

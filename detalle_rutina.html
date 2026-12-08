@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f8fa">
+    <meta name="description" content="Consulta la información, los ejercicios y el progreso de una rutina en RehabTrack.">
+    <title>Detalle de rutina | RehabTrack</title>
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="panel.css">
+    <script src="api-config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="perfil-profesional.js" defer></script>
+    <script src="detalle-rutina.js" defer></script>
+</head>
+<body class="pagina-panel pagina-detalle-rutina">
+    <div class="disposicion-panel">
+        <aside class="barra-lateral-panel" aria-label="Navegación principal">
+            <a class="marca-panel" href="panel_principal.html" aria-label="RehabTrack, panel principal">
+                <picture>
+                    <img src="public/image/logo-rehabtrack-transparente.png" alt="RehabTrack" decoding="async">
+                </picture>
+            </a>
+            <p class="etiqueta-portal">Portal profesional</p>
+
+            <nav class="navegacion-panel" aria-label="Secciones del portal">
+                <a class="enlace-panel" href="panel_principal.html">
+                    <span aria-hidden="true">▦</span> Panel principal
+                </a>
+                <a class="enlace-panel" href="asignar_rutina.html">
+                    <span aria-hidden="true">＋</span> Asignar rutina
+                </a>
+                <a class="enlace-panel enlace-panel-activo" href="rutinas_asignadas.html" aria-current="page">
+                    <span aria-hidden="true">☷</span> Rutinas asignadas
+                </a>
+            </nav>
+
+            <button class="control-tema-panel" id="alternar-tema" type="button" aria-pressed="false">
+                <span class="icono-tema" aria-hidden="true">☼</span>
+                <span class="etiqueta-tema">Modo claro</span>
+                <span class="interruptor-tema" aria-hidden="true"><span></span></span>
+            </button>
+            <a class="boton-cerrar-sesion" id="boton-cerrar-sesion" href="login.html">
+                <span aria-hidden="true">↪</span> Cerrar sesión
+            </a>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div class="perfil-profesional">
+                    <span class="iniciales-profesional" id="iniciales-profesional" aria-hidden="true">—</span>
+                    <div>
+                        <strong id="nombre-profesional">Sesión profesional activa</strong>
+                        <small id="especialidad-profesional">Perfil profesional</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="contenido-panel contenido-detalle-rutina">
+                <header class="encabezado-pagina encabezado-detalle-rutina">
+                    <div>
+                        <p class="migas-panel">
+                            <a href="panel_principal.html">Mi espacio</a> /
+                            <a href="rutinas_asignadas.html">Rutinas asignadas</a> / Detalle de rutina
+                        </p>
+                        <h1 id="nombre-rutina-detalle">Detalle de rutina</h1>
+                        <p class="subtitulo-panel" id="referencia-rutina-detalle">Cargando información de la rutina...</p>
+                    </div>
+                    <a class="boton-volver-rutinas" href="rutinas_asignadas.html">
+                        <span aria-hidden="true">←</span> Volver a rutinas
+                    </a>
+                </header>
+
+                <p class="estado-detalle-rutina" id="estado-detalle-rutina" role="status" aria-live="polite">
+                    Cargando detalle de la rutina...
+                </p>
+
+                <section class="resumen-paciente-detalle" aria-label="Paciente y programación de la rutina">
+                    <div class="identidad-paciente-detalle">
+                        <span class="iniciales-paciente-detalle" id="iniciales-paciente-detalle" aria-hidden="true">—</span>
+                        <div>
+                            <span class="etiqueta-detalle">Paciente</span>
+                            <strong id="nombre-paciente-detalle">—</strong>
+                            <small id="codigo-paciente-detalle"></small>
+                        </div>
+                    </div>
+                    <div class="dato-programacion-detalle">
+                        <span class="etiqueta-detalle">Frecuencia</span>
+                        <strong id="frecuencia-rutina-detalle">Sin dato</strong>
+                    </div>
+                    <div class="dato-programacion-detalle">
+                        <span class="etiqueta-detalle">Duración</span>
+                        <strong id="duracion-rutina-detalle">Sin dato</strong>
+                    </div>
+                    <span class="estado-badge-detalle" id="estado-badge-detalle">—</span>
+                </section>
+
+                <div class="paneles-detalle-rutina">
+                    <section class="tarjeta-detalle-rutina tarjeta-informacion-clinica" aria-labelledby="titulo-informacion-clinica-detalle">
+                        <h2 id="titulo-informacion-clinica-detalle">Información clínica</h2>
+                        <div class="dato-clinico-detalle">
+                            <span class="icono-clinico-detalle" aria-hidden="true">✚</span>
+                            <div>
+                                <strong>Diagnóstico</strong>
+                                <p id="diagnostico-rutina-detalle">No hay diagnóstico registrado.</p>
+                            </div>
+                        </div>
+                        <div class="dato-clinico-detalle">
+                            <span class="icono-clinico-detalle icono-medicamentos-detalle" aria-hidden="true">◇</span>
+                            <div>
+                                <strong>Medicamentos</strong>
+                                <p id="medicamentos-rutina-detalle">No hay medicamentos registrados para esta rutina.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="tarjeta-detalle-rutina tarjeta-progreso-detalle" aria-labelledby="titulo-progreso-detalle">
+                        <h2 id="titulo-progreso-detalle">Progreso general</h2>
+                        <div class="resumen-progreso-detalle">
+                            <div class="anillo-progreso-detalle" id="anillo-progreso-detalle" role="img" aria-label="Progreso no disponible">
+                                <div>
+                                    <strong id="porcentaje-progreso-detalle">—</strong>
+                                    <span>de la rutina</span>
+                                </div>
+                            </div>
+                            <div class="conteo-progreso-detalle">
+                                <strong id="sesiones-progreso-detalle">—</strong>
+                                <span>sesiones registradas</span>
+                                <small id="pendientes-progreso-detalle"></small>
+                            </div>
+                        </div>
+                        <p class="ultima-sesion-detalle" id="ultima-sesion-detalle">
+                            <span aria-hidden="true">◷</span> Última sesión: sin registro
+                        </p>
+                        <p class="nota-progreso-detalle">El avance se calcula con las sesiones registradas para esta rutina.</p>
+                    </section>
+                </div>
+
+                <section class="tarjeta-detalle-rutina tarjeta-ejercicios-detalle" aria-labelledby="titulo-ejercicios-detalle">
+                    <header class="encabezado-ejercicios-detalle">
+                        <div>
+                            <h2 id="titulo-ejercicios-detalle">Ejercicios de la rutina</h2>
+                            <p id="resumen-ejercicios-detalle">Ejercicios y pauta asignada</p>
+                        </div>
+                        <span class="frecuencia-badge-detalle" id="badge-frecuencia-detalle">Frecuencia no disponible</span>
+                    </header>
+                    <div class="tabla-ejercicios-detalle">
+                        <div class="fila-encabezado-ejercicio">
+                            <span>Ejercicio</span>
+                            <span>Pauta por sesión</span>
+                        </div>
+                        <div id="lista-ejercicios-detalle" aria-live="polite">
+                            <p class="estado-vacio-detalle">Cargando ejercicios...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

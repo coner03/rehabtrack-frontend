@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f8fa">
+    <meta name="description" content="Resumen de rutinas y pacientes de RehabTrack.">
+    <title>Panel principal | RehabTrack</title>
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="panel.css">
+    <script src="api-config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="perfil-profesional.js" defer></script>
+    <script src="panel.js" defer></script>
+</head>
+<body class="pagina-panel">
+    <div class="disposicion-panel">
+        <aside class="barra-lateral-panel" aria-label="Navegación principal">
+            <a class="marca-panel" href="panel_principal.html" aria-label="RehabTrack, panel principal">
+                <picture>
+                    <img src="public/image/logo-rehabtrack-transparente.png" alt="RehabTrack" decoding="async">
+                </picture>
+            </a>
+            <p class="etiqueta-portal">Portal profesional</p>
+
+            <nav class="navegacion-panel" aria-label="Secciones del portal">
+                <a class="enlace-panel enlace-panel-activo" href="panel_principal.html" aria-current="page">
+                    <span aria-hidden="true">▦</span> Panel principal
+                </a>
+                <a class="enlace-panel" href="asignar_rutina.html">
+                    <span aria-hidden="true">＋</span> Asignar rutina
+                </a>
+                <a class="enlace-panel" href="rutinas_asignadas.html">
+                    <span aria-hidden="true">☷</span> Rutinas asignadas
+                </a>
+            </nav>
+
+            <button class="control-tema-panel" id="alternar-tema" type="button" aria-pressed="false">
+                <span class="icono-tema" aria-hidden="true">☼</span>
+                <span class="etiqueta-tema">Modo claro</span>
+                <span class="interruptor-tema" aria-hidden="true"><span></span></span>
+            </button>
+            <a class="boton-cerrar-sesion" id="boton-cerrar-sesion" href="login.html">
+                <span aria-hidden="true">↪</span> Volver al inicio de sesión
+            </a>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div class="perfil-profesional">
+                    <span class="iniciales-profesional" id="iniciales-profesional" aria-hidden="true">—</span>
+                    <div>
+                        <strong id="nombre-profesional">Datos del profesional pendientes</strong>
+                        <small id="especialidad-profesional">Especialidad no disponible</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="contenido-panel">
+                <div class="encabezado-pagina">
+                    <div>
+                        <p class="migas-panel">Mi espacio / Panel principal</p>
+                        <h1 id="saludo-profesional">Panel principal</h1>
+                        <p class="subtitulo-panel">Resumen de pacientes y rutinas disponibles.</p>
+                    </div>
+                    <a class="boton-asignar" href="asignar_rutina.html">
+                        <span aria-hidden="true">＋</span> Asignar rutina
+                    </a>
+                </div>
+
+            
+
+                <section class="resumen-panel" aria-label="Resumen">
+                    <article class="tarjeta-resumen">
+                        <div>
+                            <h2>Pacientes con rutinas activas</h2>
+                            <p class="valor-resumen" id="total-pacientes">—</p>
+                            <p class="detalle-resumen">Pacientes únicos asignados a rutinas activas</p>
+                        </div>
+                        <span class="icono-resumen" aria-hidden="true">♧</span>
+                    </article>
+                    <article class="tarjeta-resumen">
+                        <div>
+                            <h2>Rutinas en curso</h2>
+                            <p class="valor-resumen" id="total-rutinas-curso">—</p>
+                            <p class="detalle-resumen">Rutinas asignadas aun en seguimiento</p>
+                        </div>
+                        <span class="icono-resumen" aria-hidden="true">▤</span>
+                    </article>
+                    <article class="tarjeta-resumen">
+                        <div>
+                            <h2>Rutinas completadas</h2>
+                            <p class="valor-resumen" id="total-rutinas-completadas">—</p>
+                            <p class="detalle-resumen">Rutinas asignadas ya completadas</p>
+                        </div>
+                        <span class="icono-resumen" aria-hidden="true">✓</span>
+                    </article>
+                </section>
+
+                <section class="tarjeta-seguimiento" id="rutinas-seguimiento" aria-labelledby="titulo-seguimiento">
+                    <header class="encabezado-seguimiento">
+                        <div>
+                            <h2 id="titulo-seguimiento">Rutinas en seguimiento</h2>
+                            <p>Consulta rápida de las rutinas recientes y su progreso disponible.</p>
+                        </div>
+                        <a class="enlace-ver-todas" href="rutinas_asignadas.html">Ver todas <span aria-hidden="true">→</span></a>
+                    </header>
+
+                    <div class="encabezados-lista" aria-hidden="true">
+                        <span>Paciente / rutina</span>
+                        <span>Progreso reportado por la API</span>
+                    </div>
+
+                    <div class="lista-rutinas" id="lista-rutinas">
+                        <p class="estado-vacio">Esperando información de rutinas desde la API.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

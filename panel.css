@@ -1,0 +1,2623 @@
+.pagina-panel {
+    background: #f3f8fa;
+}
+
+.disposicion-panel {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-columns: 220px minmax(0, 1fr);
+    background: #f3f8fa;
+}
+
+.barra-lateral-panel {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    flex-direction: column;
+    padding: 18px 14px;
+    border-right: 1px solid #e3edf2;
+    background: #ffffff;
+}
+
+.marca-panel {
+    display: flex;
+    width: 100%;
+    height: 58px;
+    align-items: center;
+    overflow: hidden;
+}
+
+.marca-panel picture,
+.marca-panel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.marca-panel img {
+    max-width: 150px;
+    max-height: 58px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.etiqueta-portal {
+    margin: 8px 0 30px;
+    color: #7890a2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.navegacion-panel {
+    display: grid;
+    gap: 6px;
+}
+
+.enlace-panel,
+.boton-cerrar-sesion {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: #668096;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.enlace-panel > span,
+.boton-cerrar-sesion > span {
+    width: 18px;
+    color: var(--verde-principal);
+    font-size: 17px;
+    text-align: center;
+}
+
+.enlace-panel-activo {
+    background: #e6f7f4;
+    color: var(--azul-principal);
+    font-weight: 650;
+}
+
+.enlace-inactivo {
+    cursor: not-allowed;
+    opacity: .68;
+}
+
+.boton-cerrar-sesion {
+    margin-top: auto;
+    font-size: 12px;
+}
+
+.contenido-principal {
+    min-width: 0;
+}
+
+.barra-superior {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 12px clamp(22px, 3vw, 42px);
+    border-bottom: 1px solid #e7eef2;
+    background: #ffffff;
+}
+
+.perfil-profesional {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.iniciales-profesional {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #eaf3f8;
+    color: var(--azul-principal);
+    font-size: 13px;
+    font-weight: 700;
+    place-items: center;
+}
+
+.perfil-profesional strong,
+.perfil-profesional small {
+    display: block;
+}
+
+.perfil-profesional strong {
+    color: var(--azul-principal);
+    font-size: 13px;
+}
+
+.perfil-profesional small {
+    margin-top: 3px;
+    color: var(--color-secundario);
+    font-size: 11px;
+}
+
+.contenido-panel {
+    width: min(100%, 1500px);
+    margin: 0 auto;
+    padding: clamp(22px, 3vw, 38px);
+}
+
+.encabezado-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.migas-panel {
+    margin: 0 0 10px;
+    color: #7d93a3;
+    font-size: 11px;
+}
+
+.encabezado-pagina h1 {
+    margin: 0;
+    color: var(--azul-principal);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 550;
+    letter-spacing: -.025em;
+}
+
+.subtitulo-panel {
+    margin: 8px 0 0;
+    color: var(--color-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.boton-asignar {
+    display: inline-flex;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--verde-principal);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.boton-asignar:hover {
+    background: #00766e;
+}
+
+.boton-asignar:disabled {
+    background: #8aa6a5;
+    cursor: not-allowed;
+}
+
+.estado-conexion {
+    margin: 0 0 16px;
+    color: #647d8e;
+    font-size: 12px;
+}
+
+.resumen-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.tarjeta-resumen {
+    display: flex;
+    min-height: 112px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #e2ebef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.tarjeta-resumen h2 {
+    margin: 0;
+    color: #526f84;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.valor-resumen {
+    margin: 7px 0 0;
+    color: var(--azul-principal);
+    font-size: 30px;
+    font-weight: 650;
+    line-height: 1;
+}
+
+.detalle-resumen {
+    margin: 8px 0 0;
+    color: #8095a4;
+    font-size: 10px;
+}
+
+.icono-resumen {
+    color: var(--verde-principal);
+    font-size: 20px;
+}
+
+.tarjeta-seguimiento {
+    overflow: hidden;
+    border: 1px solid #e2ebef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.encabezado-seguimiento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+}
+
+.encabezado-seguimiento h2 {
+    margin: 0;
+    color: var(--azul-principal);
+    font-size: 16px;
+}
+
+.encabezado-seguimiento p {
+    margin: 5px 0 0;
+    color: var(--color-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.enlace-ver-todas {
+    flex: 0 0 auto;
+    color: var(--verde-principal);
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.encabezados-lista,
+.fila-rutina {
+    display: grid;
+    grid-template-columns: minmax(220px, .8fr) minmax(220px, 1.2fr);
+    align-items: center;
+    gap: 24px;
+}
+
+.encabezados-lista {
+    min-height: 38px;
+    padding: 0 20px;
+    background: #f8fbfc;
+    color: #8297a5;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.lista-rutinas {
+    display: grid;
+}
+
+.fila-rutina {
+    min-height: 72px;
+    padding: 12px 20px;
+    border-top: 1px solid #e8eff2;
+}
+
+.datos-paciente {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.iniciales-paciente {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 11px;
+    background: #eaf3f8;
+    color: var(--azul-principal);
+    font-size: 11px;
+    font-weight: 700;
+    place-items: center;
+}
+
+.texto-paciente {
+    min-width: 0;
+}
+
+.texto-paciente strong,
+.texto-paciente small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.texto-paciente strong {
+    color: #23465f;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.texto-paciente small {
+    margin-top: 4px;
+    color: #8297a5;
+    font-size: 10px;
+}
+
+.datos-progreso {
+    display: grid;
+    grid-template-columns: minmax(80px, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.barra-progreso {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #dfe9ed;
+}
+
+.barra-progreso span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--verde-principal);
+    transition: width 250ms ease;
+}
+
+.porcentaje-progreso {
+    min-width: 38px;
+    color: var(--verde-principal);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.progreso-sin-dato {
+    color: #8297a5;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.estado-rutina {
+    grid-column: 1 / -1;
+    margin-top: -5px;
+    color: #8297a5;
+    font-size: 10px;
+}
+
+.estado-vacio {
+    margin: 0;
+    padding: 24px 20px;
+    color: #71879a;
+    font-size: 13px;
+    text-align: center;
+}
+
+.migas-panel a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.migas-panel a:hover {
+    color: var(--verde-principal);
+    text-decoration: underline;
+}
+
+.formulario-rutina {
+    display: grid;
+    gap: 18px;
+}
+
+.tarjeta-formulario-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2ebef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.encabezado-formulario-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.paso-formulario {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 9px;
+    background: #e6f7f4;
+    color: var(--verde-principal);
+    font-size: 13px;
+    font-weight: 700;
+    place-items: center;
+}
+
+.encabezado-formulario-panel h2 {
+    margin: 0;
+    color: var(--azul-principal);
+    font-size: 16px;
+}
+
+.encabezado-formulario-panel p {
+    margin: 5px 0 0;
+    color: var(--color-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.campos-rutina {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.formulario-rutina .grupo-campo {
+    gap: 7px;
+}
+
+.formulario-rutina .grupo-campo label {
+    color: #20445f;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.formulario-rutina input,
+.formulario-rutina select,
+.formulario-rutina textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 13px;
+}
+
+.formulario-rutina textarea {
+    min-height: 78px;
+    resize: vertical;
+}
+
+.formulario-rutina input:focus,
+.formulario-rutina select:focus,
+.formulario-rutina textarea:focus {
+    border-color: #52b9b0;
+    box-shadow: 0 0 0 3px rgba(0, 135, 126, .1);
+}
+
+.formulario-rutina input:disabled,
+.formulario-rutina select:disabled {
+    background: #f5f8fa;
+    color: #8297a5;
+    cursor: not-allowed;
+}
+
+.agregar-ejercicio {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 100px 120px auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.boton-agregar-ejercicio {
+    min-height: 44px;
+}
+
+.boton-agregar-ejercicio:disabled,
+.acciones-formulario-rutina .boton-principal:disabled {
+    background: #8aa6a5;
+    cursor: not-allowed;
+}
+
+.detalle-ejercicio-seleccionado {
+    min-height: 0;
+    margin: 10px 0 0;
+    color: var(--color-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.detalle-ejercicio-seleccionado:empty {
+    display: none;
+}
+
+.lista-ejercicios-rutina {
+    display: grid;
+    margin-top: 12px;
+}
+
+.lista-ejercicios-rutina .estado-vacio {
+    padding: 20px 12px;
+    border: 1px dashed #dce6ec;
+    border-radius: 8px;
+}
+
+.ejercicio-seleccionado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 4px;
+    border-top: 1px solid #e8eff2;
+}
+
+.datos-ejercicio-seleccionado {
+    min-width: 0;
+}
+
+.datos-ejercicio-seleccionado strong,
+.datos-ejercicio-seleccionado small {
+    display: block;
+}
+
+.datos-ejercicio-seleccionado strong {
+    color: #23465f;
+    font-size: 13px;
+}
+
+.datos-ejercicio-seleccionado small {
+    margin-top: 4px;
+    color: #8297a5;
+    font-size: 11px;
+}
+
+.boton-quitar-ejercicio {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: #fff3f1;
+    color: #a33b32;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.boton-quitar-ejercicio:hover {
+    background: #ffe4df;
+}
+
+.acciones-formulario-rutina {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.acciones-formulario-rutina .boton-secundario,
+.acciones-formulario-rutina .boton-principal {
+    width: auto;
+    min-width: 150px;
+}
+
+.acciones-formulario-rutina .boton-secundario {
+    border-color: var(--color-borde);
+    background: #ffffff;
+    color: #174561;
+}
+
+.mensaje-formulario:empty {
+    display: none;
+}
+
+.contenido-asignar-rutina {
+    width: min(100%, 1500px);
+}
+
+.encabezado-asignar-rutina {
+    margin-bottom: 12px;
+}
+
+.contenido-asignar-rutina > .estado-conexion {
+    margin-bottom: 8px;
+}
+
+.contenido-asignar-rutina > .mensaje-formulario {
+    margin: 0 0 10px;
+}
+
+.contenido-formulario-rutina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+    align-items: start;
+    gap: 16px;
+}
+
+.secciones-formulario-rutina {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+}
+
+.secciones-formulario-rutina .tarjeta-formulario-panel {
+    padding: 18px;
+}
+
+.secciones-formulario-rutina .encabezado-formulario-panel {
+    margin-bottom: 14px;
+}
+
+.campos-paciente-rutina,
+.campos-clinicos,
+.campos-frecuencia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.campos-paciente-rutina .grupo-campo,
+.campos-frecuencia .grupo-campo {
+    min-width: 0;
+}
+
+.campos-clinicos textarea {
+    min-height: 64px;
+}
+
+.campos-frecuencia {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.encabezado-seccion-ejercicios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.encabezado-seccion-ejercicios h2,
+.tarjeta-resumen-rutina > h2 {
+    margin: 0;
+    color: var(--azul-principal);
+    font-size: 15px;
+}
+
+.encabezado-seccion-ejercicios p {
+    margin: 5px 0 0;
+    color: var(--color-secundario);
+    font-size: 11px;
+}
+
+.contador-ejercicios {
+    display: inline-grid;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 5px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #eaf3f8;
+    color: var(--azul-principal);
+    font-size: 10px;
+    vertical-align: middle;
+    place-items: center;
+}
+
+.boton-agregar-ejercicio {
+    display: inline-flex;
+    width: auto;
+    min-height: 38px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    padding: 0 11px;
+    border-color: var(--color-borde);
+    background: #ffffff;
+    color: var(--azul-principal);
+    font-size: 11px;
+}
+
+.boton-agregar-ejercicio:hover:not(:disabled) {
+    border-color: #9fc9c7;
+    background: #f7fbfb;
+}
+
+.selector-agregar-ejercicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.selector-agregar-ejercicio .grupo-campo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.selector-agregar-ejercicio .grupo-campo label {
+    flex: 0 0 auto;
+}
+
+.selector-agregar-ejercicio select {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.detalle-ejercicio-seleccionado {
+    margin: 0;
+    font-size: 10px;
+}
+
+.lista-ejercicios-rutina {
+    gap: 6px;
+    margin-top: 0;
+}
+
+.lista-ejercicios-rutina .estado-vacio {
+    padding: 18px 12px;
+}
+
+.ejercicio-seleccionado {
+    display: grid;
+    grid-template-columns: 58px 32px minmax(90px, 1fr) auto 24px;
+    gap: 7px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #e1ebf0;
+    border-radius: 8px;
+    background: #f8fbfc;
+}
+
+.ejercicio-seleccionado.ejercicio-arrastrando {
+    opacity: .5;
+}
+
+.controles-orden-ejercicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: #8297a5;
+}
+
+.asa-arrastre-ejercicio {
+    cursor: grab;
+    font-size: 15px;
+}
+
+.boton-orden-ejercicio {
+    display: inline-grid;
+    width: 20px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #668096;
+    font-size: 12px;
+    opacity: .55;
+    place-items: center;
+}
+
+.ejercicio-seleccionado:hover .boton-orden-ejercicio,
+.boton-orden-ejercicio:focus-visible {
+    opacity: 1;
+}
+
+.boton-orden-ejercicio:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.icono-ejercicio-seleccionado {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #eaf3f8;
+    color: var(--verde-principal);
+    font-size: 15px;
+    place-items: center;
+}
+
+.datos-ejercicio-seleccionado {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.datos-ejercicio-seleccionado strong {
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.datos-ejercicio-seleccionado small {
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.parametros-ejercicio {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.control-parametro-ejercicio {
+    display: flex;
+    min-width: 72px;
+    height: 30px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 6px;
+    border: 1px solid #dce6ec;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #526f84;
+    font-size: 9px;
+}
+
+.formulario-rutina .control-parametro-ejercicio input {
+    width: 30px;
+    min-height: 0;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 10px;
+    text-align: center;
+}
+
+.boton-quitar-ejercicio {
+    width: 24px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    color: #8297a5;
+    font-size: 17px;
+}
+
+.boton-quitar-ejercicio:hover {
+    background: #fff3f1;
+    color: #a33b32;
+}
+
+.ayuda-orden-ejercicios {
+    margin: 10px 0 0;
+    color: var(--color-secundario);
+    font-size: 9px;
+}
+
+.resumen-fechas {
+    min-height: 0;
+    margin: 8px 0 0;
+    color: var(--verde-principal);
+    font-size: 10px;
+}
+
+.resumen-fechas:empty {
+    display: none;
+}
+
+.resumen-rutina {
+    position: sticky;
+    top: 16px;
+    display: grid;
+    gap: 12px;
+}
+
+.tarjeta-resumen-rutina {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+}
+
+.resumen-paciente {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+}
+
+.resumen-paciente .iniciales-paciente {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 10px;
+}
+
+.resumen-paciente > div {
+    min-width: 0;
+}
+
+.resumen-paciente strong,
+.resumen-paciente small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resumen-paciente strong {
+    color: #23465f;
+    font-size: 11px;
+}
+
+.resumen-paciente small {
+    margin-top: 3px;
+    color: var(--color-secundario);
+    font-size: 9px;
+}
+
+.tarjeta-resumen-rutina hr {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #e8eff2;
+}
+
+.tarjeta-resumen-rutina h3 {
+    margin: 0;
+    color: var(--azul-principal);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.datos-resumen-rutina {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.datos-resumen-rutina > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+}
+
+.datos-resumen-rutina dt {
+    color: var(--color-secundario);
+    font-size: 9px;
+}
+
+.datos-resumen-rutina dt span {
+    margin-right: 5px;
+    color: var(--verde-principal);
+}
+
+.datos-resumen-rutina dd {
+    margin: 0 0 0 16px;
+    color: var(--azul-principal);
+    font-size: 10px;
+}
+
+.datos-resumen-rutina > div > small {
+    margin-left: 16px;
+    color: var(--color-secundario);
+    font-size: 9px;
+}
+
+.aviso-asignacion-resumen {
+    margin: 0;
+    padding: 10px;
+    border-radius: 7px;
+    background: #eaf5fa;
+    color: #45677e;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.boton-confirmar-rutina,
+.boton-cancelar-rutina {
+    min-height: 38px;
+    font-size: 11px;
+}
+
+.boton-confirmar-rutina:disabled {
+    background: #8aa6a5;
+    cursor: not-allowed;
+}
+
+.boton-cancelar-rutina {
+    border-color: var(--color-borde);
+}
+
+.nota-criterio-profesional {
+    padding: 4px 8px;
+}
+
+.nota-criterio-profesional h2 {
+    margin: 0 0 7px;
+    color: var(--azul-principal);
+    font-size: 11px;
+}
+
+.nota-criterio-profesional h2 span {
+    color: var(--verde-principal);
+}
+
+.nota-criterio-profesional p,
+.nota-criterio-profesional small {
+    display: block;
+    margin: 0;
+    color: var(--color-secundario);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.nota-criterio-profesional small {
+    margin-top: 6px;
+}
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.contenido-rutinas-asignadas {
+    width: min(100%, 1500px);
+}
+
+.encabezado-rutinas-asignadas {
+    margin-bottom: 16px;
+}
+
+.encabezado-rutinas-asignadas .subtitulo-panel {
+    max-width: 700px;
+}
+
+.resumen-rutinas-asignadas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.tarjeta-resumen-rutinas {
+    display: flex;
+    min-width: 0;
+    min-height: 78px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e2ebef;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.icono-tarjeta-rutinas {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 10px;
+    background: #e6f7f4;
+    color: var(--verde-principal);
+    font-size: 17px;
+    place-items: center;
+}
+
+.tarjeta-resumen-rutinas > div {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 7px;
+}
+
+.tarjeta-resumen-rutinas strong {
+    color: var(--azul-principal);
+    font-size: 20px;
+}
+
+.tarjeta-resumen-rutinas span:not(.icono-tarjeta-rutinas) {
+    color: #35566d;
+    font-size: 11px;
+}
+
+.tarjeta-resumen-rutinas small {
+    width: 100%;
+    margin-top: 3px;
+    color: var(--color-secundario);
+    font-size: 9px;
+}
+
+.tarjeta-tabla-rutinas {
+    overflow: hidden;
+    border: 1px solid #e2ebef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.pestanas-rutinas {
+    display: flex;
+    min-height: 44px;
+    align-items: stretch;
+    gap: 22px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e7eef2;
+}
+
+.pestana-rutinas {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: #71879a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pestana-rutinas span {
+    min-width: 19px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    background: #f0f5f7;
+    color: #668096;
+    font-size: 9px;
+    text-align: center;
+}
+
+.pestana-rutinas.activa {
+    color: var(--verde-principal);
+}
+
+.pestana-rutinas.activa::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--verde-principal);
+    content: "";
+}
+
+.pestana-rutinas.activa span {
+    background: #e6f7f4;
+    color: var(--verde-principal);
+}
+
+.pestana-rutinas:focus-visible,
+.boton-pagina-rutinas:focus-visible {
+    outline: 3px solid rgba(0, 135, 126, .22);
+    outline-offset: 2px;
+}
+
+.herramientas-tabla-rutinas {
+    padding: 12px 14px;
+    background: #ffffff;
+}
+
+.busqueda-rutinas {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid #dce6ec;
+    border-radius: 7px;
+    color: #8297a5;
+}
+
+.busqueda-rutinas > span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.busqueda-rutinas input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 10px;
+}
+
+.busqueda-rutinas input::placeholder {
+    color: #8297a5;
+}
+
+.busqueda-rutinas:focus-within {
+    border-color: #52b9b0;
+    box-shadow: 0 0 0 3px rgba(0, 135, 126, .08);
+}
+
+.contenedor-tabla-rutinas {
+    min-width: 0;
+}
+
+.tabla-rutinas-asignadas {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tabla-rutinas-asignadas th {
+    height: 34px;
+    padding: 0 14px;
+    background: #f8fbfc;
+    color: #71879a;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.tabla-rutinas-asignadas th:nth-child(1) {
+    width: 21%;
+}
+
+.tabla-rutinas-asignadas th:nth-child(2) {
+    width: 26%;
+}
+
+.tabla-rutinas-asignadas th:nth-child(3) {
+    width: 19%;
+}
+
+.tabla-rutinas-asignadas th:nth-child(4) {
+    width: 34%;
+}
+
+.tabla-rutinas-asignadas td {
+    height: 64px;
+    padding: 9px 14px;
+    border-bottom: 1px solid #e8eff2;
+    color: #35566d;
+    font-size: 10px;
+    vertical-align: middle;
+}
+
+.tabla-rutinas-asignadas tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.paciente-tabla-rutinas {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.paciente-tabla-rutinas .iniciales-paciente {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    border-radius: 9px;
+    font-size: 9px;
+}
+
+.datos-paciente-tabla,
+.datos-rutina-tabla,
+.datos-periodo-tabla {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.datos-paciente-tabla strong,
+.datos-paciente-tabla small,
+.datos-rutina-tabla strong,
+.datos-rutina-tabla small,
+.datos-periodo-tabla span,
+.datos-periodo-tabla small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.datos-paciente-tabla strong,
+.datos-rutina-tabla strong {
+    color: #23465f;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.datos-paciente-tabla small,
+.datos-rutina-tabla small,
+.datos-periodo-tabla small {
+    color: #8297a5;
+    font-size: 9px;
+}
+
+.datos-periodo-tabla span {
+    color: #35566d;
+    font-size: 10px;
+}
+
+.progreso-rutina-lista {
+    display: grid;
+    grid-template-columns: minmax(70px, 1fr) 32px;
+    align-items: center;
+    gap: 8px;
+}
+
+.barra-progreso-lista {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #dfe9ed;
+}
+
+.barra-progreso-lista span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--verde-principal);
+}
+
+.porcentaje-rutina-lista {
+    color: var(--verde-principal);
+    font-size: 10px;
+    text-align: right;
+}
+
+.progreso-no-disponible {
+    grid-column: 1 / -1;
+    color: #8297a5;
+    font-size: 10px;
+}
+
+.celda-estado-tabla {
+    height: 76px !important;
+    color: #71879a !important;
+    text-align: center;
+}
+
+.lista-rutinas-movil {
+    display: none;
+}
+
+.pie-tabla-rutinas {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 14px;
+    border-top: 1px solid #e8eff2;
+}
+
+.pie-tabla-rutinas > p {
+    margin: 0;
+    color: #71879a;
+    font-size: 9px;
+}
+
+.paginacion-rutinas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.paginacion-rutinas[hidden] {
+    display: none;
+}
+
+.boton-pagina-rutinas {
+    display: grid;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 5px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #526f84;
+    font-size: 9px;
+    place-items: center;
+}
+
+.boton-pagina-rutinas[aria-current="page"] {
+    background: #e6f7f4;
+    color: var(--verde-principal);
+    font-weight: 700;
+}
+
+.boton-pagina-rutinas:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.separador-paginacion {
+    color: #8297a5;
+    font-size: 10px;
+}
+
+
+
+.barra-progreso:focus-visible {
+    outline: 3px solid rgba(0, 135, 126, .25);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .disposicion-panel {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .resumen-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contenido-formulario-rutina {
+        grid-template-columns: minmax(0, 1fr) 230px;
+    }
+
+    .ejercicio-seleccionado {
+        grid-template-columns: 58px 28px minmax(70px, 1fr) auto 22px;
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .parametros-ejercicio {
+        gap: 4px;
+    }
+
+    .control-parametro-ejercicio {
+        min-width: 64px;
+        padding: 0 4px;
+    }
+
+    .tabla-rutinas-asignadas th,
+    .tabla-rutinas-asignadas td {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .tabla-rutinas-asignadas th:nth-child(1) {
+        width: 22%;
+    }
+
+    .tabla-rutinas-asignadas th:nth-child(2) {
+        width: 26%;
+    }
+
+    .tabla-rutinas-asignadas th:nth-child(3) {
+        width: 20%;
+    }
+
+    .tabla-rutinas-asignadas th:nth-child(4) {
+        width: 32%;
+    }
+}
+
+@media (max-width: 680px) {
+    .disposicion-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .barra-lateral-panel {
+        position: static;
+        height: auto;
+        min-height: 0;
+        padding: 12px 18px;
+        border-right: 0;
+        border-bottom: 1px solid #e3edf2;
+    }
+
+    .marca-panel {
+        width: 130px;
+        height: 48px;
+    }
+
+    .marca-panel img {
+        max-height: 48px;
+    }
+
+    .etiqueta-portal {
+        display: none;
+    }
+
+    .navegacion-panel {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+        overflow-x: auto;
+    }
+
+    .enlace-panel {
+        min-height: 38px;
+        flex: 0 0 auto;
+        font-size: 12px;
+    }
+
+    .boton-cerrar-sesion {
+        position: absolute;
+        top: 18px;
+        right: 16px;
+        min-height: 34px;
+        margin: 0;
+        padding: 0 6px;
+        font-size: 0;
+    }
+
+    .boton-cerrar-sesion > span {
+        font-size: 20px;
+    }
+
+    .barra-superior {
+        min-height: 62px;
+        padding: 10px 18px;
+    }
+
+    .contenido-panel {
+        padding: 22px 18px;
+    }
+
+    .encabezado-pagina {
+        align-items: flex-start;
+    }
+
+    .contenido-formulario-rutina {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resumen-rutina {
+        position: static;
+    }
+
+    .resumen-rutinas-asignadas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tabla-rutinas-asignadas th,
+    .tabla-rutinas-asignadas td {
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    .tabla-rutinas-asignadas th {
+        font-size: 8px;
+    }
+
+    .campos-frecuencia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .encabezados-lista {
+        display: none;
+    }
+
+    .agregar-ejercicio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .selector-ejercicio {
+        grid-column: 1 / -1;
+    }
+
+    .boton-agregar-ejercicio {
+        width: 100%;
+    }
+
+    .fila-rutina {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .datos-progreso {
+        padding-left: 50px;
+    }
+
+    .estado-rutina {
+        padding-left: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .resumen-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tarjeta-resumen {
+        min-height: 96px;
+    }
+
+    .encabezado-pagina {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .boton-asignar {
+        width: 100%;
+    }
+
+    .encabezado-seguimiento {
+        align-items: flex-start;
+    }
+
+    .enlace-ver-todas {
+        display: none;
+    }
+
+    .encabezado-rutinas-asignadas {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .encabezado-rutinas-asignadas .boton-asignar {
+        width: auto;
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 10px;
+    }
+
+    .resumen-rutinas-asignadas {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .tarjeta-resumen-rutinas {
+        min-height: 64px;
+        padding: 10px 12px;
+    }
+
+    .tarjeta-tabla-rutinas {
+        border-radius: 10px;
+    }
+
+    .pestanas-rutinas {
+        min-height: 42px;
+        gap: 18px;
+        padding: 0 12px;
+    }
+
+    .herramientas-tabla-rutinas {
+        padding: 10px;
+    }
+
+    .tabla-rutinas-asignadas {
+        display: none;
+    }
+
+    .lista-rutinas-movil {
+        display: grid;
+    }
+
+    .tarjeta-rutina-movil {
+        display: grid;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid #e8eff2;
+    }
+
+    .cabecera-rutina-movil {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .titulo-rutina-movil {
+        color: #23465f;
+        font-size: 12px;
+    }
+
+    .diagnostico-rutina-movil,
+    .periodo-rutina-movil {
+        margin: 0;
+        color: #71879a;
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .etiqueta-progreso-movil {
+        color: #8297a5;
+        font-size: 9px;
+    }
+
+    .tarjeta-rutina-movil .progreso-rutina-lista {
+        grid-template-columns: minmax(70px, 1fr) 38px;
+    }
+
+    .tarjeta-rutina-movil .progreso-no-disponible {
+        grid-column: 1 / -1;
+    }
+
+    .pie-tabla-rutinas {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 9px 12px;
+    }
+
+    .paginacion-rutinas {
+        align-self: flex-end;
+    }
+
+    .tarjeta-formulario-panel {
+        padding: 17px;
+    }
+
+    .campos-rutina,
+    .agregar-ejercicio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .selector-ejercicio {
+        grid-column: auto;
+    }
+
+    .acciones-formulario-rutina {
+        flex-direction: column-reverse;
+    }
+
+    .acciones-formulario-rutina .boton-secundario,
+    .acciones-formulario-rutina .boton-principal {
+        width: 100%;
+    }
+
+    .encabezado-seccion-ejercicios {
+        align-items: flex-start;
+    }
+
+    .encabezado-seccion-ejercicios .boton-agregar-ejercicio {
+        width: auto;
+    }
+
+    .selector-agregar-ejercicio .grupo-campo {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .campos-paciente-rutina,
+    .campos-clinicos,
+    .campos-frecuencia {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ejercicio-seleccionado {
+        grid-template-columns: 24px minmax(0, 1fr) 24px;
+    }
+
+    .controles-orden-ejercicio {
+        grid-row: span 2;
+        flex-direction: column;
+    }
+
+    .icono-ejercicio-seleccionado {
+        display: none;
+    }
+
+    .datos-ejercicio-seleccionado {
+        grid-column: 2;
+    }
+
+    .parametros-ejercicio {
+        grid-column: 2;
+        grid-row: 2;
+        flex-wrap: wrap;
+    }
+
+    .boton-quitar-ejercicio {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .boton-orden-ejercicio {
+        display: inline-grid;
+        place-items: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .barra-progreso span {
+        transition: none;
+    }
+}
+
+.elemento-rutina-interactivo {
+    cursor: pointer;
+}
+
+.tabla-rutinas-asignadas tbody tr.elemento-rutina-interactivo:hover,
+.tabla-rutinas-asignadas tbody tr.elemento-rutina-interactivo:focus-visible {
+    background: #f3fbfa;
+    outline: none;
+}
+
+.tabla-rutinas-asignadas tbody tr.elemento-rutina-interactivo:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(0, 135, 126, .45);
+}
+
+.tarjeta-rutina-movil.elemento-rutina-interactivo:focus-visible {
+    outline: 3px solid rgba(0, 135, 126, .35);
+    outline-offset: -3px;
+}
+
+.pagina-detalle-rutina {
+    min-height: 100vh;
+    background: #f3f8fa;
+}
+
+.contenido-detalle-rutina {
+    width: min(100%, 1500px);
+    margin: 0 auto;
+    padding: clamp(22px, 3vw, 38px);
+}
+
+.encabezado-detalle-rutina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.encabezado-detalle-rutina h1 {
+    margin: 8px 0 4px;
+    color: #23465f;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.encabezado-detalle-rutina .subtitulo-panel {
+    margin: 0;
+    color: #71879a;
+    font-size: 13px;
+}
+
+.boton-volver-rutinas {
+    display: inline-flex;
+    min-height: 40px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid #dfe9ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #23465f;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.boton-volver-rutinas:hover,
+.boton-volver-rutinas:focus-visible {
+    border-color: #9acfc9;
+    outline: none;
+}
+
+.estado-detalle-rutina {
+    margin: 0 0 14px;
+    color: #71879a;
+    font-size: 11px;
+}
+
+.estado-detalle-rutina[hidden] {
+    display: none;
+}
+
+.resumen-paciente-detalle,
+.tarjeta-detalle-rutina {
+    border: 1px solid #e2ebef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.resumen-paciente-detalle {
+    display: grid;
+    min-height: 92px;
+    grid-template-columns: minmax(230px, 1fr) minmax(130px, .7fr) minmax(190px, .8fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 18px;
+}
+
+.identidad-paciente-detalle {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+}
+
+.iniciales-paciente-detalle {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 13px;
+    background: #e9f5fa;
+    color: #235a7b;
+    font-size: 14px;
+    font-weight: 700;
+    place-items: center;
+}
+
+.identidad-paciente-detalle > div,
+.dato-programacion-detalle {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.etiqueta-detalle {
+    color: #8297a5;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.identidad-paciente-detalle strong,
+.dato-programacion-detalle strong {
+    overflow: hidden;
+    color: #23465f;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.identidad-paciente-detalle small {
+    color: #71879a;
+    font-size: 10px;
+}
+
+.estado-badge-detalle,
+.frecuencia-badge-detalle {
+    justify-self: end;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #e6f7f4;
+    color: #00877e;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.paneles-detalle-rutina {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, .92fr);
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.tarjeta-detalle-rutina {
+    min-width: 0;
+    padding: 20px;
+}
+
+.tarjeta-detalle-rutina h2 {
+    margin: 0;
+    color: #23465f;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tarjeta-informacion-clinica {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+}
+
+.dato-clinico-detalle {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+}
+
+.icono-clinico-detalle {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #e9f5fa;
+    color: #286789;
+    font-size: 14px;
+    place-items: center;
+}
+
+.icono-medicamentos-detalle {
+    background: #e6f7f4;
+    color: #00877e;
+}
+
+.dato-clinico-detalle strong {
+    color: #23465f;
+    font-size: 11px;
+}
+
+.dato-clinico-detalle p {
+    margin: 5px 0 0;
+    color: #71879a;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.dato-clinico-detalle + .dato-clinico-detalle {
+    padding-top: 2px;
+}
+
+.tarjeta-progreso-detalle {
+    display: grid;
+    align-content: start;
+    gap: 17px;
+}
+
+.resumen-progreso-detalle {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.anillo-progreso-detalle {
+    display: grid;
+    width: 106px;
+    height: 106px;
+    flex: 0 0 106px;
+    border-radius: 50%;
+    background: conic-gradient(#00b89c calc(var(--porcentaje, 0) * 1%), #e3f3f1 0);
+    place-items: center;
+}
+
+.anillo-progreso-detalle > div {
+    display: grid;
+    width: 82px;
+    height: 82px;
+    align-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    text-align: center;
+}
+
+.anillo-progreso-detalle strong {
+    color: #23465f;
+    font-size: 20px;
+}
+
+.anillo-progreso-detalle span,
+.conteo-progreso-detalle span {
+    color: #8297a5;
+    font-size: 9px;
+}
+
+.conteo-progreso-detalle {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+}
+
+.conteo-progreso-detalle > strong {
+    color: #23465f;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.conteo-progreso-detalle small {
+    color: #00877e;
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.ultima-sesion-detalle {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #f6f9fa;
+    color: #71879a;
+    font-size: 10px;
+}
+
+.nota-progreso-detalle {
+    margin: 0;
+    color: #8297a5;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.tarjeta-ejercicios-detalle {
+    margin-top: 16px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.encabezado-ejercicios-detalle {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+}
+
+.encabezado-ejercicios-detalle p {
+    margin: 5px 0 0;
+    color: #8297a5;
+    font-size: 10px;
+}
+
+.tabla-ejercicios-detalle {
+    border-top: 1px solid #e8eff2;
+}
+
+.fila-encabezado-ejercicio,
+.fila-ejercicio-detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(170px, .7fr);
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+}
+
+.fila-encabezado-ejercicio {
+    background: #f8fbfc;
+    color: #8297a5;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.fila-ejercicio-detalle {
+    min-height: 62px;
+    border-top: 1px solid #e8eff2;
+}
+
+.datos-ejercicio-detalle {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca-ejercicio-detalle {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 8px;
+    background: #edf5f7;
+    color: #00877e;
+    font-size: 17px;
+    place-items: center;
+}
+
+.datos-ejercicio-detalle > div {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.datos-ejercicio-detalle strong {
+    overflow: hidden;
+    color: #23465f;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.datos-ejercicio-detalle small {
+    color: #8297a5;
+    font-size: 9px;
+}
+
+.pauta-ejercicio-detalle {
+    color: #35566d;
+    font-size: 10px;
+}
+
+.estado-vacio-detalle {
+    margin: 0;
+    padding: 18px;
+    color: #71879a;
+    font-size: 11px;
+}
+
+@media (max-width: 760px) {
+    .resumen-paciente-detalle {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .identidad-paciente-detalle {
+        grid-column: 1 / -1;
+    }
+
+    .estado-badge-detalle {
+        justify-self: start;
+    }
+
+    .paneles-detalle-rutina {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .contenido-detalle-rutina {
+        padding: 20px 14px 28px;
+    }
+
+    .encabezado-detalle-rutina {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .boton-volver-rutinas {
+        min-height: 36px;
+    }
+
+    .resumen-paciente-detalle {
+        gap: 14px 10px;
+        padding: 14px;
+    }
+
+    .dato-programacion-detalle strong {
+        font-size: 12px;
+    }
+
+    .tarjeta-detalle-rutina {
+        padding: 16px;
+    }
+
+    .tarjeta-ejercicios-detalle {
+        padding: 0;
+    }
+
+    .encabezado-ejercicios-detalle {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .fila-encabezado-ejercicio,
+    .fila-ejercicio-detalle {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    .fila-encabezado-ejercicio span:last-child {
+        display: none;
+    }
+
+    .pauta-ejercicio-detalle {
+        padding-left: 50px;
+    }
+}
+
+.control-tema-panel {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #668096;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+}
+
+.control-tema-panel:hover,
+.control-tema-panel:focus-visible {
+    background: #f3f8fa;
+    outline: none;
+}
+
+.icono-tema {
+    width: 18px;
+    color: var(--verde-principal);
+    font-size: 17px;
+    text-align: center;
+}
+
+.etiqueta-tema {
+    flex: 1;
+}
+
+.interruptor-tema {
+    display: flex;
+    width: 34px;
+    height: 19px;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: #cbd8df;
+    transition: background-color 160ms ease;
+}
+
+.interruptor-tema > span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    transition: transform 160ms ease;
+}
+
+.control-tema-panel[aria-pressed="true"] .interruptor-tema {
+    background: var(--verde-principal);
+}
+
+.control-tema-panel[aria-pressed="true"] .interruptor-tema > span {
+    transform: translateX(15px);
+}
+
+.control-tema-panel:focus-visible {
+    outline: 3px solid rgba(0, 135, 126, .3);
+    outline-offset: 2px;
+}
+
+.boton-cerrar-sesion {
+    margin-top: 8px;
+}
+
+.acciones-detalle-rutina {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+html[data-tema="oscuro"] {
+    color-scheme: dark;
+    --azul-principal: #b7d9ee;
+    --azul-profundo: #a7cfe8;
+    --verde-principal: #35c5b2;
+    --verde-brillante: #4bdbca;
+    --color-texto: #e2edf4;
+    --color-secundario: #a2b3c0;
+    --color-borde: #344653;
+    --color-fondo: #111c26;
+}
+
+html[data-tema="oscuro"] body,
+html[data-tema="oscuro"] .pagina-panel,
+html[data-tema="oscuro"] .disposicion-panel,
+html[data-tema="oscuro"] .pagina-detalle-rutina {
+    background: #111c26;
+    color: #e2edf4;
+}
+
+html[data-tema="oscuro"] .barra-lateral-panel,
+html[data-tema="oscuro"] .barra-superior,
+html[data-tema="oscuro"] .tarjeta-resumen,
+html[data-tema="oscuro"] .tarjeta-seguimiento,
+html[data-tema="oscuro"] .tarjeta-formulario-panel,
+html[data-tema="oscuro"] .tarjeta-tabla-rutinas,
+html[data-tema="oscuro"] .tarjeta-resumen-rutinas,
+html[data-tema="oscuro"] .resumen-paciente-detalle,
+html[data-tema="oscuro"] .tarjeta-detalle-rutina,
+html[data-tema="oscuro"] .anillo-progreso-detalle > div,
+html[data-tema="oscuro"] .boton-volver-rutinas {
+    border-color: #2b3d49;
+    background-color: #182631;
+    color: #e2edf4;
+}
+
+html[data-tema="oscuro"] .barra-lateral-panel {
+    border-right-color: #2b3d49;
+}
+
+html[data-tema="oscuro"] .marca-panel {
+    padding: 5px 8px;
+    border-radius: 8px;
+    background-color: #dce8ed;
+}
+
+html[data-tema="oscuro"] .barra-superior,
+html[data-tema="oscuro"] .pestanas-rutinas,
+html[data-tema="oscuro"] .tabla-rutinas-asignadas td,
+html[data-tema="oscuro"] .ejercicio-seleccionado,
+html[data-tema="oscuro"] .tarjeta-resumen-rutina hr,
+html[data-tema="oscuro"] .fila-ejercicio-detalle {
+    border-color: #2b3d49;
+}
+
+html[data-tema="oscuro"] .enlace-panel,
+html[data-tema="oscuro"] .boton-cerrar-sesion,
+html[data-tema="oscuro"] .control-tema-panel,
+html[data-tema="oscuro"] .datos-paciente-tabla strong,
+html[data-tema="oscuro"] .datos-rutina-tabla strong,
+html[data-tema="oscuro"] .texto-paciente strong,
+html[data-tema="oscuro"] .encabezado-seguimiento h2,
+html[data-tema="oscuro"] .encabezado-pagina h1,
+html[data-tema="oscuro"] .perfil-profesional strong,
+html[data-tema="oscuro"] .tarjeta-resumen-rutina h3,
+html[data-tema="oscuro"] .resumen-paciente strong,
+html[data-tema="oscuro"] .datos-resumen-rutina dd,
+html[data-tema="oscuro"] .encabezado-formulario-panel h2,
+html[data-tema="oscuro"] .encabezado-seccion-ejercicios h2,
+html[data-tema="oscuro"] .tarjeta-resumen-rutina > h2,
+html[data-tema="oscuro"] .datos-ejercicio-seleccionado strong,
+html[data-tema="oscuro"] .identidad-paciente-detalle strong,
+html[data-tema="oscuro"] .dato-programacion-detalle strong,
+html[data-tema="oscuro"] .tarjeta-detalle-rutina h2,
+html[data-tema="oscuro"] .dato-clinico-detalle strong,
+html[data-tema="oscuro"] .anillo-progreso-detalle strong,
+html[data-tema="oscuro"] .conteo-progreso-detalle > strong,
+html[data-tema="oscuro"] .datos-ejercicio-detalle strong {
+    color: #d7e8f2;
+}
+
+html[data-tema="oscuro"] .encabezado-seguimiento p,
+html[data-tema="oscuro"] .subtitulo-panel,
+html[data-tema="oscuro"] .migas-panel,
+html[data-tema="oscuro"] .etiqueta-portal,
+html[data-tema="oscuro"] .perfil-profesional small,
+html[data-tema="oscuro"] .detalle-resumen,
+html[data-tema="oscuro"] .texto-paciente small,
+html[data-tema="oscuro"] .datos-paciente-tabla small,
+html[data-tema="oscuro"] .datos-rutina-tabla small,
+html[data-tema="oscuro"] .datos-periodo-tabla small,
+html[data-tema="oscuro"] .datos-periodo-tabla span,
+html[data-tema="oscuro"] .estado-vacio,
+html[data-tema="oscuro"] .estado-conexion,
+html[data-tema="oscuro"] .estado-rutina,
+html[data-tema="oscuro"] .encabezados-lista,
+html[data-tema="oscuro"] .fila-encabezado-ejercicio,
+html[data-tema="oscuro"] .celda-estado-tabla,
+html[data-tema="oscuro"] .pie-tabla-rutinas > p,
+html[data-tema="oscuro"] .porcentaje-progreso.progreso-sin-dato,
+html[data-tema="oscuro"] .progreso-no-disponible,
+html[data-tema="oscuro"] .pestana-rutinas,
+html[data-tema="oscuro"] .paginacion-rutinas .boton-pagina-rutinas,
+html[data-tema="oscuro"] .datos-ejercicio-seleccionado small,
+html[data-tema="oscuro"] .encabezado-ejercicios-detalle p,
+html[data-tema="oscuro"] .dato-clinico-detalle p,
+html[data-tema="oscuro"] .nota-progreso-detalle,
+html[data-tema="oscuro"] .nota-criterio-profesional p,
+html[data-tema="oscuro"] .nota-criterio-profesional small,
+html[data-tema="oscuro"] .estado-detalle-rutina,
+html[data-tema="oscuro"] .identidad-paciente-detalle small {
+    color: #a2b3c0;
+}
+
+html[data-tema="oscuro"] .enlace-panel-activo,
+html[data-tema="oscuro"] .pestana-rutinas.activa,
+html[data-tema="oscuro"] .boton-pagina-rutinas[aria-current="page"] {
+    background-color: #183c42;
+    color: #69d7c7;
+}
+
+html[data-tema="oscuro"] .icono-tarjeta-rutinas,
+html[data-tema="oscuro"] .iniciales-paciente,
+html[data-tema="oscuro"] .icono-ejercicio-seleccionado,
+html[data-tema="oscuro"] .contador-ejercicios,
+html[data-tema="oscuro"] .iniciales-profesional,
+html[data-tema="oscuro"] .iniciales-paciente-detalle,
+html[data-tema="oscuro"] .icono-clinico-detalle,
+html[data-tema="oscuro"] .marca-ejercicio-detalle {
+    background-color: #203746;
+    color: #8ed8eb;
+}
+
+html[data-tema="oscuro"] .barra-progreso,
+html[data-tema="oscuro"] .barra-progreso-lista {
+    background-color: #354752;
+}
+
+html[data-tema="oscuro"] .herramientas-tabla-rutinas,
+html[data-tema="oscuro"] .tabla-rutinas-asignadas th,
+html[data-tema="oscuro"] .fila-encabezado-ejercicio,
+html[data-tema="oscuro"] .pestana-rutinas span,
+html[data-tema="oscuro"] .boton-pagina-rutinas[aria-current="page"] {
+    background-color: #1d2c37;
+}
+
+html[data-tema="oscuro"] .encabezados-lista {
+    background-color: #182631;
+}
+
+html[data-tema="oscuro"] .busqueda-rutinas,
+html[data-tema="oscuro"] .formulario-rutina input,
+html[data-tema="oscuro"] .formulario-rutina select,
+html[data-tema="oscuro"] .formulario-rutina textarea,
+html[data-tema="oscuro"] .control-parametro-ejercicio,
+html[data-tema="oscuro"] .boton-agregar-ejercicio,
+html[data-tema="oscuro"] .acciones-formulario-rutina .boton-secundario {
+    border-color: #344653;
+    background-color: #111c26;
+    color: #e2edf4;
+}
+
+html[data-tema="oscuro"] .formulario-rutina .grupo-campo label,
+html[data-tema="oscuro"] .dato-programacion-detalle strong {
+    color: #d7e8f2;
+}
+
+html[data-tema="oscuro"] .formulario-rutina input:disabled,
+html[data-tema="oscuro"] .formulario-rutina select:disabled {
+    background-color: #202e39;
+    color: #93a6b4;
+}
+
+html[data-tema="oscuro"] .ejercicio-seleccionado {
+    background-color: #1d2c37;
+}
+
+html[data-tema="oscuro"] .boton-pagina-rutinas[aria-current="page"],
+html[data-tema="oscuro"] .pestana-rutinas.activa span {
+    background-color: #183c42;
+    color: #69d7c7;
+}
+
+html[data-tema="oscuro"] .celda-estado-tabla {
+    color: #a2b3c0 !important;
+}
+
+html[data-tema="oscuro"] .aviso-asignacion-resumen,
+html[data-tema="oscuro"] .ultima-sesion-detalle {
+    background-color: #20313d;
+    color: #b7c8d3;
+}
+
+html[data-tema="oscuro"] .dato-clinico-detalle .icono-medicamentos-detalle {
+    background-color: #183c42;
+    color: #69d7c7;
+}
+
+html[data-tema="oscuro"] .anillo-progreso-detalle {
+    background: conic-gradient(#35c5b2 calc(var(--porcentaje, 0) * 1%), #344653 0);
+}
+
+html[data-tema="oscuro"] .control-tema-panel:hover,
+html[data-tema="oscuro"] .control-tema-panel:focus-visible,
+html[data-tema="oscuro"] .boton-agregar-ejercicio:hover:not(:disabled),
+html[data-tema="oscuro"] .acciones-formulario-rutina .boton-secundario:hover,
+html[data-tema="oscuro"] .tabla-rutinas-asignadas tbody tr.elemento-rutina-interactivo:hover,
+html[data-tema="oscuro"] .tabla-rutinas-asignadas tbody tr.elemento-rutina-interactivo:focus-visible {
+    background-color: #20313d;
+}
+
+html[data-tema="oscuro"] .tarjeta-rutina-movil.elemento-rutina-interactivo:focus-visible {
+    outline-color: rgba(53, 197, 178, .6);
+}
+
+@media (max-width: 680px) {
+    .boton-cerrar-sesion {
+        position: static;
+        min-height: 38px;
+        align-self: flex-end;
+        margin: 4px 0 0;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .boton-cerrar-sesion > span {
+        font-size: 17px;
+    }
+
+    .control-tema-panel {
+        align-self: flex-end;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+}

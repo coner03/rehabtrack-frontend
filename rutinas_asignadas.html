@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f8fa">
+    <meta name="description" content="Consulta las rutinas asignadas a tus pacientes en RehabTrack.">
+    <title>Rutinas asignadas | RehabTrack</title>
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="panel.css">
+    <script src="api-config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="perfil-profesional.js" defer></script>
+    <script src="rutinas-asignadas.js" defer></script>
+</head>
+<body class="pagina-panel">
+    <div class="disposicion-panel">
+        <aside class="barra-lateral-panel" aria-label="Navegación principal">
+            <a class="marca-panel" href="panel_principal.html" aria-label="RehabTrack, panel principal">
+                <picture>
+                    <img src="public/image/logo-rehabtrack-transparente.png" alt="RehabTrack" decoding="async">
+                </picture>
+            </a>
+            <p class="etiqueta-portal">Portal profesional</p>
+
+            <nav class="navegacion-panel" aria-label="Secciones del portal">
+                <a class="enlace-panel" href="panel_principal.html">
+                    <span aria-hidden="true">▦</span> Panel principal
+                </a>
+                <a class="enlace-panel" href="asignar_rutina.html">
+                    <span aria-hidden="true">＋</span> Asignar rutina
+                </a>
+                <a class="enlace-panel enlace-panel-activo" href="rutinas_asignadas.html" aria-current="page">
+                    <span aria-hidden="true">☷</span> Rutinas asignadas
+                </a>
+            </nav>
+
+            <button class="control-tema-panel" id="alternar-tema" type="button" aria-pressed="false">
+                <span class="icono-tema" aria-hidden="true">☼</span>
+                <span class="etiqueta-tema">Modo claro</span>
+                <span class="interruptor-tema" aria-hidden="true"><span></span></span>
+            </button>
+            <a class="boton-cerrar-sesion" id="boton-cerrar-sesion" href="login.html">
+                <span aria-hidden="true">↪</span> Cerrar sesión
+            </a>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div class="perfil-profesional">
+                    <span class="iniciales-profesional" id="iniciales-profesional" aria-hidden="true">—</span>
+                    <div>
+                        <strong id="nombre-profesional">Sesión profesional activa</strong>
+                        <small id="especialidad-profesional">Perfil profesional</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="contenido-panel contenido-rutinas-asignadas">
+                <header class="encabezado-pagina encabezado-rutinas-asignadas">
+                    <div>
+                        <p class="migas-panel"><a href="panel_principal.html">Mi espacio</a> / Rutinas asignadas</p>
+                        <h1>Rutinas asignadas</h1>
+                        <p class="subtitulo-panel">Consulta los planes de tus pacientes y acompaña su evolución.</p>
+                    </div>
+                    <a class="boton-asignar" href="asignar_rutina.html">
+                        <span aria-hidden="true">＋</span> Asignar rutina
+                    </a>
+                </header>
+
+                <p class="estado-conexion" id="estado-rutinas" role="status" aria-live="polite">
+                    Esperando una respuesta de rutinas filtrada por profesional. No se muestran datos de ejemplo.
+                </p>
+
+                <section class="resumen-rutinas-asignadas" aria-label="Resumen de rutinas">
+                    <article class="tarjeta-resumen-rutinas">
+                        <span class="icono-tarjeta-rutinas icono-curso" aria-hidden="true">☷</span>
+                        <div>
+                            <strong id="conteo-en-curso">—</strong>
+                            <span>Rutinas en curso</span>
+                            <small>Planes activos de tus pacientes</small>
+                        </div>
+                    </article>
+                    <article class="tarjeta-resumen-rutinas">
+                        <span class="icono-tarjeta-rutinas icono-completadas" aria-hidden="true">✓</span>
+                        <div>
+                            <strong id="conteo-completadas">—</strong>
+                            <span>Rutinas completadas</span>
+                            <small>Historial de tus pacientes</small>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="tarjeta-tabla-rutinas" aria-labelledby="titulo-listado-rutinas">
+                    <h2 class="solo-lectores" id="titulo-listado-rutinas">Listado de rutinas</h2>
+                    <div class="pestanas-rutinas" role="tablist" aria-label="Filtrar rutinas por estado">
+                        <button class="pestana-rutinas activa" id="pestana-curso" type="button" role="tab" aria-selected="true" aria-controls="panel-lista-rutinas" data-estado-rutina="curso">
+                            En curso <span id="cantidad-pestana-curso">—</span>
+                        </button>
+                        <button class="pestana-rutinas" id="pestana-completadas" type="button" role="tab" aria-selected="false" aria-controls="panel-lista-rutinas" data-estado-rutina="completada">
+                            Completadas <span id="cantidad-pestana-completadas">—</span>
+                        </button>
+                    </div>
+
+                    <div class="herramientas-tabla-rutinas">
+                        <label class="busqueda-rutinas" for="buscar-rutinas">
+                            <span aria-hidden="true">⌕</span>
+                            <input id="buscar-rutinas" type="search" autocomplete="off" placeholder="Buscar por paciente o rutina">
+                        </label>
+                    </div>
+
+                    <div class="contenedor-tabla-rutinas" id="panel-lista-rutinas" role="tabpanel" aria-labelledby="pestana-curso">
+                        <table class="tabla-rutinas-asignadas">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Paciente</th>
+                                    <th scope="col">Rutina asignada</th>
+                                    <th scope="col">Periodo</th>
+                                    <th scope="col">Progreso general</th>
+                                </tr>
+                            </thead>
+                            <tbody id="filas-rutinas">
+                                <tr>
+                                    <td class="celda-estado-tabla" colspan="4">No hay información de rutinas disponible.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="lista-rutinas-movil" id="lista-rutinas-movil"></div>
+                    </div>
+
+                    <footer class="pie-tabla-rutinas">
+                        <p id="rango-resultados">Esperando información de la API.</p>
+                        <nav class="paginacion-rutinas" id="paginacion-rutinas" aria-label="Paginación de rutinas"></nav>
+                    </footer>
+                </section>
+
+                
+            </div>
+        </main>
+    </div>
+</body>
+</html>

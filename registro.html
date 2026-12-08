@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123f62">
+    <meta name="description" content="Crea tu cuenta profesional en RehabTrack.">
+    <title>Crear cuenta profesional | RehabTrack</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api-config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="interfaz.js" defer></script>
+</head>
+<body>
+    <main class="disposicion-autenticacion disposicion-registro">
+        <div class="contenedor-panel-lateral" id="panel-lateral-contenedor"></div>
+
+        <section class="panel-autenticacion panel-registro" aria-labelledby="titulo-formulario">
+            <header class="navegacion-superior navegacion-registro">
+                <a class="enlace-superior" href="login.html">← Volver al inicio de sesión</a>
+            </header>
+
+            <div class="contenedor-formulario formulario-registro">
+                <header class="encabezado-formulario encabezado-registro">
+                    <span class="etiqueta-formulario">Tu espacio profesional</span>
+                    <h1 id="titulo-formulario">Crear cuenta de profesional</h1>
+                    <p>Completa tus datos para empezar a gestionar rutinas y acompañar a tus pacientes.</p>
+                </header>
+
+                <form id="formulario-registro" data-formulario="registro" aria-labelledby="titulo-formulario">
+                    <div class="campos-registro">
+                        <div class="grupo-campo">
+                            <label for="nombre-profesional">Nombre</label>
+                            <div class="contenedor-campo">
+                                <input type="text" id="nombre-profesional" name="nombre" autocomplete="given-name" required>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo">
+                            <label for="apellidos-profesional">Apellidos</label>
+                            <div class="contenedor-campo">
+                                <input type="text" id="apellidos-profesional" name="apellidos" autocomplete="family-name" required>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo campo-completo">
+                            <label for="correo-registro">Correo electrónico profesional</label>
+                            <div class="contenedor-campo">
+                                <input type="email" id="correo-registro" name="correo" autocomplete="email" placeholder="nombre@clinica.com" required>
+                                <span class="icono-campo" aria-hidden="true">✉️</span>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo">
+                            <label for="especialidad-profesional">Especialidad</label>
+                            <div class="contenedor-campo">
+                                <input type="text" id="especialidad-profesional" name="especialidad" autocomplete="organization-title" placeholder="Ej. Fisioterapia" required>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo">
+                            <label for="cedula-profesional">Cédula profesional</label>
+                            <div class="contenedor-campo">
+                                <input type="text" id="cedula-profesional" name="cedula" autocomplete="off" placeholder="Ingresa tu cédula" required>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo">
+                            <label for="contrasena-registro">Contraseña</label>
+                            <div class="contenedor-campo">
+                                <input type="password" id="contrasena-registro" name="password" autocomplete="new-password" minlength="8" required>
+                                <button type="button" class="icono-campo alternar-contrasena" aria-label="Mostrar contraseña" aria-controls="contrasena-registro" aria-pressed="false" data-campo-contrasena="contrasena-registro">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo">
+                            <label for="confirmar-contrasena">Confirmar contraseña</label>
+                            <div class="contenedor-campo">
+                                <input type="password" id="confirmar-contrasena" name="confirmarContrasena" autocomplete="new-password" minlength="8" required>
+                                <button type="button" class="icono-campo alternar-contrasena" aria-label="Mostrar contraseña" aria-controls="confirmar-contrasena" aria-pressed="false" data-campo-contrasena="confirmar-contrasena">👁️</button>
+                            </div>
+                        </div>
+
+                        <p class="ayuda-contrasena campo-completo">La contraseña se usa para autenticarte. Los datos del perfil corresponden a los campos de Profesionales.</p>
+                    </div>
+
+                    <button type="submit" class="boton-principal">Crear cuenta profesional</button>
+                    <p class="mensaje-formulario" id="mensaje-registro" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="enlace-inicio">¿Ya tienes una cuenta? <a href="login.html">Iniciar sesión</a></p>
+
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123f62">
+    <meta name="description" content="Portal para profesionales de la salud de RehabTrack.">
+    <title>Iniciar sesión | RehabTrack</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api-config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="interfaz.js" defer></script>
+</head>
+<body>
+    <main class="disposicion-autenticacion">
+        <div class="contenedor-panel-lateral" id="panel-lateral-contenedor"></div>
+
+        <section class="panel-autenticacion" aria-labelledby="titulo-formulario">
+            <header class="navegacion-superior">
+                <span class="enlace-superior">Portal para profesionales</span>
+            </header>
+
+            <div class="contenedor-formulario">
+                <header class="encabezado-formulario">
+                    <div class="icono-estetoscopio" aria-hidden="true">🩺</div>
+                    <h1 id="titulo-formulario">Qué bueno tenerte aquí</h1>
+                    <p>Inicia sesión para continuar acompañando la recuperación de tus pacientes.</p>
+                </header>
+
+                <form id="formulario-ingreso" data-formulario="ingreso" aria-labelledby="titulo-formulario">
+                    <div class="grupo-campo">
+                        <label for="correo-ingreso">Correo electrónico profesional</label>
+                        <div class="contenedor-campo">
+                            <input type="email" id="correo-ingreso" name="correo" placeholder="nombre@clinica.com" autocomplete="email" required>
+                            <span class="icono-campo" aria-hidden="true">✉️</span>
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="contrasena-ingreso">Contraseña</label>
+                        <div class="contenedor-campo">
+                            <input type="password" id="contrasena-ingreso" name="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+                            <button type="button" class="icono-campo alternar-contrasena" aria-label="Mostrar contraseña" aria-controls="contrasena-ingreso" aria-pressed="false" data-campo-contrasena="contrasena-ingreso">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="opciones-formulario">
+                        <label class="recordar-sesion">
+                            <input type="checkbox" name="recordarSesion">
+                            <span>Recordar mi sesión</span>
+                        </label>
+                        <button type="button" class="recuperar-contrasena" data-accion="recuperar-contrasena">¿Olvidaste tu contraseña?</button>
+                    </div>
+
+                    <button type="submit" class="boton-principal">Iniciar sesión</button>
+                    <p class="mensaje-formulario" id="mensaje-ingreso" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="separador">
+                    <span>¿Es tu primera vez?</span>
+                </div>
+
+                <a class="boton-secundario enlace-boton" href="registro.html">Crear cuenta de profesional</a>
+
+               
+            </div>
+        </section>
+    </main>
+</body>
+</html>

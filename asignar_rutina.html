@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f8fa">
+    <meta name="description" content="Asigna una rutina de ejercicios a un paciente en RehabTrack.">
+    <title>Asignar rutina | RehabTrack</title>
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="panel.css">
+    <script src="api-config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="perfil-profesional.js" defer></script>
+    <script src="asignar-rutina.js" defer></script>
+</head>
+<body class="pagina-panel">
+    <div class="disposicion-panel">
+        <aside class="barra-lateral-panel" aria-label="Navegación principal">
+            <a class="marca-panel" href="panel_principal.html" aria-label="RehabTrack, panel principal">
+                <picture>
+                    <img src="public/image/logo-rehabtrack-transparente.png" alt="RehabTrack" decoding="async">
+                </picture>
+            </a>
+            <p class="etiqueta-portal">Portal profesional</p>
+
+            <nav class="navegacion-panel" aria-label="Secciones del portal">
+                <a class="enlace-panel" href="panel_principal.html">
+                    <span aria-hidden="true">▦</span> Panel principal
+                </a>
+                <a class="enlace-panel enlace-panel-activo" href="asignar_rutina.html" aria-current="page">
+                    <span aria-hidden="true">＋</span> Asignar rutina
+                </a>
+                <a class="enlace-panel" href="rutinas_asignadas.html">
+                    <span aria-hidden="true">☷</span> Rutinas asignadas
+                </a>
+            </nav>
+
+            <button class="control-tema-panel" id="alternar-tema" type="button" aria-pressed="false">
+                <span class="icono-tema" aria-hidden="true">☼</span>
+                <span class="etiqueta-tema">Modo claro</span>
+                <span class="interruptor-tema" aria-hidden="true"><span></span></span>
+            </button>
+            <a class="boton-cerrar-sesion" id="boton-cerrar-sesion" href="login.html">
+                <span aria-hidden="true">↪</span> Cerrar sesión
+            </a>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div class="perfil-profesional">
+                    <span class="iniciales-profesional" id="iniciales-profesional" aria-hidden="true">—</span>
+                    <div>
+                        <strong id="nombre-profesional">Sesión profesional activa</strong>
+                        <small id="especialidad-profesional">Perfil profesional</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="contenido-panel contenido-asignar-rutina">
+                <header class="encabezado-pagina encabezado-asignar-rutina">
+                    <div>
+                        <p class="migas-panel"><a href="panel_principal.html">Mi espacio</a> / Asignar rutina</p>
+                        <h1>Asignar rutina</h1>
+                        <p class="subtitulo-panel">Configura un plan vinculado al paciente, con sus ejercicios y pauta de seguimiento.</p>
+                    </div>
+                </header>
+
+
+                <p class="mensaje-formulario" id="mensaje-asignacion" role="status" aria-live="polite"></p>
+
+                <form id="formulario-asignar-rutina" class="formulario-rutina">
+                    <div class="contenido-formulario-rutina">
+                        <div class="secciones-formulario-rutina">
+                            <section class="tarjeta-formulario-panel" aria-labelledby="titulo-datos-rutina">
+                                <header class="encabezado-formulario-panel">
+                                    <h2 id="titulo-datos-rutina">Paciente y rutina</h2>
+                                </header>
+
+                                <div class="campos-rutina campos-paciente-rutina">
+                                    <div class="grupo-campo">
+                                        <label for="paciente-rutina">Paciente <span aria-hidden="true">*</span></label>
+                                        <select id="paciente-rutina" name="IdPaciente" required disabled>
+                                            <option value="">Cargando pacientes...</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="grupo-campo">
+                                        <label for="nombre-rutina">Nombre de la rutina <span aria-hidden="true">*</span></label>
+                                        <input id="nombre-rutina" name="Nombre" type="text" maxlength="150" required>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="tarjeta-formulario-panel" aria-labelledby="titulo-informacion-clinica">
+                                <header class="encabezado-formulario-panel">
+                                    <h2 id="titulo-informacion-clinica">Información clínica</h2>
+                                </header>
+
+                                <div class="campos-rutina campos-clinicos">
+                                    <div class="grupo-campo">
+                                        <label for="diagnostico-rutina">Diagnóstico <span aria-hidden="true">*</span></label>
+                                        <textarea id="diagnostico-rutina" name="Diagnostico" rows="3" required></textarea>
+                                    </div>
+
+                                    <div class="grupo-campo">
+                                        <label for="medicamentos-rutina">Medicamentos</label>
+                                        <textarea id="medicamentos-rutina" name="Medicamentos" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="tarjeta-formulario-panel" aria-labelledby="titulo-ejercicios-rutina">
+                                <header class="encabezado-seccion-ejercicios">
+                                    <div>
+                                        <h2 id="titulo-ejercicios-rutina">
+                                            Ejercicios de la rutina
+                                            <span class="contador-ejercicios" id="contador-ejercicios">0</span>
+                                        </h2>
+                                        <p>Añade uno o más ejercicios y ajusta cada pauta.</p>
+                                    </div>
+                                    <button class="boton-secundario boton-agregar-ejercicio" id="boton-agregar-ejercicio" type="button" disabled>
+                                        <span aria-hidden="true">＋</span> Añadir ejercicio
+                                    </button>
+                                </header>
+
+                                <div class="selector-agregar-ejercicio">
+                                    <div class="grupo-campo selector-ejercicio">
+                                        <label for="ejercicio-catalogo">Ejercicio del catálogo</label>
+                                        <select id="ejercicio-catalogo" disabled>
+                                            <option value="">Cargando catálogo...</option>
+                                        </select>
+                                    </div>
+                                    <p class="detalle-ejercicio-seleccionado" id="detalle-ejercicio-seleccionado"></p>
+                                </div>
+
+                                <div class="lista-ejercicios-rutina" id="lista-ejercicios-rutina" aria-live="polite">
+                                    <p class="estado-vacio" id="estado-vacio-ejercicios">
+                                        Aún no agregas ejercicios a esta rutina.
+                                    </p>
+                                </div>
+                                <p class="ayuda-orden-ejercicios">Arrastra para ordenar o usa las flechas de cada ejercicio.</p>
+                            </section>
+
+                            <section class="tarjeta-formulario-panel" aria-labelledby="titulo-frecuencia-duracion">
+                                <header class="encabezado-formulario-panel">
+                                    <h2 id="titulo-frecuencia-duracion">Frecuencia y duración</h2>
+                                </header>
+
+                                <div class="campos-rutina campos-frecuencia">
+                                    <div class="grupo-campo">
+                                        <label for="frecuencia-rutina">Frecuencia <span aria-hidden="true">*</span></label>
+                                        <input id="frecuencia-rutina" name="Frecuencia" type="text" maxlength="100" required>
+                                    </div>
+
+                                    <div class="grupo-campo">
+                                        <label for="duracion-rutina">Duración (días) <span aria-hidden="true">*</span></label>
+                                        <input id="duracion-rutina" name="DuracionDias" type="number" min="1" step="1" required>
+                                    </div>
+
+                                    <div class="grupo-campo">
+                                        <label for="fecha-inicio-rutina">Fecha de inicio <span aria-hidden="true">*</span></label>
+                                        <input id="fecha-inicio-rutina" name="FechaInicio" type="date" required>
+                                    </div>
+                                </div>
+                                <p class="resumen-fechas" id="resumen-fechas" aria-live="polite"></p>
+                            </section>
+                        </div>
+
+                        <aside class="resumen-rutina" aria-labelledby="titulo-resumen-rutina">
+                            <section class="tarjeta-formulario-panel tarjeta-resumen-rutina">
+                                <h2 id="titulo-resumen-rutina">Resumen de la rutina</h2>
+                                <div class="resumen-paciente">
+                                    <span class="iniciales-paciente" id="iniciales-paciente-resumen" aria-hidden="true">—</span>
+                                    <div>
+                                        <strong id="nombre-paciente-resumen">Selecciona un paciente</strong>
+                                        <small id="codigo-paciente-resumen"></small>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h3 id="nombre-rutina-resumen">Nombre de la rutina</h3>
+                                <dl class="datos-resumen-rutina">
+                                    <div>
+                                        <dt><span aria-hidden="true">☷</span> Ejercicios</dt>
+                                        <dd id="total-ejercicios-resumen">0 ejercicios añadidos</dd>
+                                    </div>
+                                    <div>
+                                        <dt><span aria-hidden="true">↻</span> Frecuencia</dt>
+                                        <dd id="frecuencia-resumen">Sin definir</dd>
+                                    </div>
+                                    <div>
+                                        <dt><span aria-hidden="true">▦</span> Duración</dt>
+                                        <dd id="duracion-resumen">Sin definir</dd>
+                                        <small id="fechas-resumen"></small>
+                                    </div>
+                                </dl>
+                                <p class="aviso-asignacion-resumen">
+                                    Al asignar, la rutina quedará vinculada al paciente seleccionado.
+                                </p>
+                                <button class="boton-principal boton-confirmar-rutina" id="boton-guardar-rutina" type="submit" disabled>
+                                    <span aria-hidden="true">✓</span> Asignar rutina
+                                </button>
+                                <a class="boton-secundario enlace-boton boton-cancelar-rutina" href="panel_principal.html">Cancelar</a>
+                            </section>
+
+                            <section class="nota-criterio-profesional" aria-labelledby="titulo-criterio-profesional">
+                                <h2 id="titulo-criterio-profesional"><span aria-hidden="true">◇</span> Criterio profesional</h2>
+                                <p>El diagnóstico, los medicamentos, los ejercicios y la pauta deben ser revisados por el profesional responsable.</p>
+                                <small><span aria-hidden="true">*</span> Campos obligatorios</small>
+                            </section>
+                        </aside>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
