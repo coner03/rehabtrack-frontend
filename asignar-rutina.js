@@ -184,8 +184,11 @@
         elementos.resumenTotalEjercicios.textContent =
             `${ejerciciosSeleccionados.length} ${ejerciciosSeleccionados.length === 1 ? "ejercicio añadido" : "ejercicios añadidos"}`;
 
-        const frecuencia = elementos.frecuencia.value.trim();
-        elementos.resumenFrecuencia.textContent = frecuencia || "Sin definir";
+        const frecuencia = Number(elementos.frecuencia.value);
+        elementos.resumenFrecuencia.textContent =
+            Number.isInteger(frecuencia) && frecuencia > 0
+                ? `${frecuencia} ${frecuencia === 1 ? "vez" : "veces"} al día`
+                : "Sin definir";
 
         const rango = obtenerRangoFechas();
         elementos.resumenDuracion.textContent = rango
@@ -448,7 +451,7 @@
             Nombre: elementos.nombreRutina.value.trim(),
             Diagnostico: elementos.diagnostico.value.trim(),
             Medicamentos: elementos.medicamentos.value.trim(),
-            Frecuencia: elementos.frecuencia.value.trim(),
+            Frecuencia: Number(elementos.frecuencia.value),
             DuracionDias: Number(elementos.duracion.value),
             FechaInicio: elementos.fechaInicio.value,
             Ejercicios: ejerciciosSeleccionados.map((ejercicio, indice) => ({

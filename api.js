@@ -80,14 +80,29 @@
             headers.Authorization = `Bearer ${token}`;
         }
 
-        const respuesta = await fetch(
-            `${apiBaseUrl.replace(/\/+$/, "")}/${ruta.replace(/^\/+/, "")}`,
-            {
-                method,
-                headers,
-                ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-            },
-        );
+        // El servidor gratuito de Render puede tardar en despertar: se espera hasta 60 s.
+        const controlador = new AbortController();
+        const temporizador = setTimeout(() => controlador.abort(), 60000);
+        let respuesta;
+        try {
+            respuesta = await fetch(
+                `${apiBaseUrl.replace(/\/+$/, "")}/${ruta.replace(/^\/+/, "")}`,
+                {
+                    method,
+                    headers,
+                    signal: controlador.signal,
+                    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+                },
+            );
+        } catch (error) {
+            throw new Error(
+                error?.name === "AbortError"
+                    ? "El servidor tardó demasiado en responder. Inténtalo de nuevo."
+                    : "No se pudo conectar con el servidor.",
+            );
+        } finally {
+            clearTimeout(temporizador);
+        }
 
         const texto = await respuesta.text();
         let datos;
