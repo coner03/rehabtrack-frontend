@@ -68,6 +68,7 @@
 
 
                 <p class="mensaje-formulario" id="mensaje-asignacion" role="status" aria-live="polite"></p>
+                <div id="aviso-asignacion" class="aviso-flotante" role="alert" aria-live="assertive" hidden></div>
 
                 <form id="formulario-asignar-rutina" class="formulario-rutina">
                     <div class="contenido-formulario-rutina">
@@ -126,10 +127,10 @@
 
                                 <div class="selector-agregar-ejercicio">
                                     <div class="grupo-campo selector-ejercicio">
-                                        <label for="ejercicio-catalogo">Ejercicio del catálogo</label>
-                                        <select id="ejercicio-catalogo" disabled>
-                                            <option value="">Cargando catálogo...</option>
-                                        </select>
+                                        <label for="ejercicio-catalogo">Ejercicio</label>
+                                        <input id="ejercicio-catalogo" type="text" list="lista-ejercicios-catalogo" maxlength="120" autocomplete="off" placeholder="Escribe o elige un ejercicio" disabled>
+                                        <datalist id="lista-ejercicios-catalogo"></datalist>
+                                        <small class="ayuda-ejercicio">Si el ejercicio no existe en el catálogo, se agregará automáticamente.</small>
                                     </div>
                                     <p class="detalle-ejercicio-seleccionado" id="detalle-ejercicio-seleccionado"></p>
                                 </div>

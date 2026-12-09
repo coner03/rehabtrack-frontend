@@ -2621,3 +2621,43 @@ html[data-tema="oscuro"] .tarjeta-rutina-movil.elemento-rutina-interactivo:focus
 
 @media (max-width: 480px) {
 }
+
+
+/* Aviso flotante de éxito o error al asignar una rutina */
+.aviso-flotante {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: min(420px, calc(100vw - 40px));
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.aviso-flotante[hidden] {
+    display: none;
+}
+
+.aviso-flotante.aviso-exito {
+    background: #0f3d36;
+    border-color: #3cc9b4;
+    color: #d8fff7;
+}
+
+.aviso-flotante.aviso-error {
+    background: #4a1a1a;
+    border-color: #f0706a;
+    color: #ffe3e0;
+}
+
+.ayuda-ejercicio {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.75;
+}

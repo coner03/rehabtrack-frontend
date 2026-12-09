@@ -98,7 +98,14 @@
 
     function mostrarProgreso(rutina) {
         const sesiones = leerCampo(rutina, "Sesiones", "sesiones");
-        const total = leerCampo(rutina, "DuracionDias", "duracionDias");
+        // Total de sesiones = días de duración × veces al día (igual que la API y la lista).
+        const progresoApi = leerCampo(rutina, "Progreso", "progreso");
+        const totalApi = leerCampo(progresoApi, "total", "Total");
+        const dias = Number(leerCampo(rutina, "DuracionDias", "duracionDias"));
+        const vecesPorDia = Number(leerCampo(rutina, "Frecuencia", "frecuencia"));
+        const total = Number.isSafeInteger(totalApi) && totalApi > 0
+            ? totalApi
+            : dias * (Number.isSafeInteger(vecesPorDia) && vecesPorDia > 0 ? vecesPorDia : 1);
         if (!Array.isArray(sesiones) || !Number.isSafeInteger(total) || total < 1) {
             elementos.sesionesProgreso.textContent = "Sin datos disponibles";
             elementos.porcentajeProgreso.textContent = "—";
@@ -117,8 +124,9 @@
         );
         elementos.porcentajeProgreso.textContent = `${porcentaje}%`;
         elementos.sesionesProgreso.textContent = `${registradas} de ${total}`;
+        const pendientes = Math.max(0, total - registradas);
         elementos.pendientesProgreso.textContent =
-            `${Math.max(0, total - registradas)} sesiones pendientes`;
+            `${pendientes} ${pendientes === 1 ? "sesión pendiente" : "sesiones pendientes"}`;
 
         const ultimaFecha = sesiones
             .map((sesion) => leerCampo(sesion, "FechaRegistro", "fechaRegistro"))
