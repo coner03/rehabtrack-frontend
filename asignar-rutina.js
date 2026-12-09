@@ -5,6 +5,9 @@
         botonCerrarSesion: document.querySelector("#boton-cerrar-sesion"),
         formulario: document.querySelector("#formulario-asignar-rutina"),
         paciente: document.querySelector("#paciente-rutina"),
+        buscarPaciente: document.querySelector("#buscar-paciente-rutina"),
+        sugerenciasPaciente: document.querySelector("#sugerencias-paciente"),
+        sugerenciasEjercicio: document.querySelector("#sugerencias-ejercicio"),
         nombreRutina: document.querySelector("#nombre-rutina"),
         diagnostico: document.querySelector("#diagnostico-rutina"),
         medicamentos: document.querySelector("#medicamentos-rutina"),
@@ -12,7 +15,6 @@
         duracion: document.querySelector("#duracion-rutina"),
         fechaInicio: document.querySelector("#fecha-inicio-rutina"),
         catalogo: document.querySelector("#ejercicio-catalogo"),
-        listaCatalogo: document.querySelector("#lista-ejercicios-catalogo"),
         aviso: document.querySelector("#aviso-asignacion"),
         botonAgregar: document.querySelector("#boton-agregar-ejercicio"),
         botonGuardar: document.querySelector("#boton-guardar-rutina"),
@@ -34,6 +36,7 @@
     };
 
     const ejerciciosSeleccionados = [];
+    let pacientesLista = [];
     const ejerciciosCatalogo = new Map();
     const ejerciciosPorNombre = new Map();
     let catalogosListos = false;
@@ -61,6 +64,84 @@
 
     function normalizarNombre(nombre) {
         return nombre.trim().replace(/\s+/g, " ").toLocaleLowerCase("es");
+    }
+
+    function sinAcentos(texto) {
+        return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+    }
+
+    // Lista de sugerencias desplegable (filtra mientras se escribe, con teclado y ratón).
+    function crearAutocompletar({ input, lista, obtener, renderizar, alElegir, textoSinResultados }) {
+        let activo = -1;
+        let visibles = [];
+
+        function cerrar() {
+            lista.hidden = true;
+            input.setAttribute("aria-expanded", "false");
+            activo = -1;
+        }
+
+        function resaltar() {
+            [...lista.children].forEach((item, i) => {
+                item.classList.toggle("sugerencia-activa", i === activo);
+                if (i === activo) item.scrollIntoView?.({ block: "nearest" });
+            });
+        }
+
+        function elegir(indice) {
+            const opcion = visibles[indice];
+            if (!opcion) return;
+            cerrar();
+            alElegir(opcion);
+        }
+
+        function abrir() {
+            if (input.disabled) return;
+            visibles = obtener(input.value).slice(0, 8);
+            lista.replaceChildren();
+            if (visibles.length === 0) {
+                const texto = textoSinResultados?.(input.value);
+                if (!texto) { cerrar(); return; }
+                const vacio = document.createElement("li");
+                vacio.className = "sugerencia-vacia";
+                vacio.textContent = texto;
+                lista.append(vacio);
+            }
+            visibles.forEach((opcion, i) => {
+                const item = document.createElement("li");
+                item.className = "sugerencia";
+                item.setAttribute("role", "option");
+                renderizar(item, opcion);
+                item.addEventListener("mousedown", (evento) => {
+                    evento.preventDefault();
+                    elegir(i);
+                });
+                lista.append(item);
+            });
+            activo = -1;
+            lista.hidden = false;
+            input.setAttribute("aria-expanded", "true");
+        }
+
+        input.addEventListener("input", abrir);
+        input.addEventListener("focus", abrir);
+        input.addEventListener("blur", () => setTimeout(cerrar, 120));
+        input.addEventListener("keydown", (evento) => {
+            if (evento.key === "ArrowDown" || evento.key === "ArrowUp") {
+                if (lista.hidden) abrir();
+                if (visibles.length === 0) return;
+                evento.preventDefault();
+                activo = (activo + (evento.key === "ArrowDown" ? 1 : -1) + visibles.length) % visibles.length;
+                resaltar();
+            } else if (evento.key === "Enter" && !lista.hidden && activo >= 0) {
+                evento.preventDefault();
+                evento.stopImmediatePropagation();
+                elegir(activo);
+            } else if (evento.key === "Escape") {
+                cerrar();
+            }
+        });
+        return { cerrar };
     }
 
     function leerLista(datos, nombre, nombreAlterno) {
@@ -117,12 +198,11 @@
             }];
         });
 
-        crearOpciones(
-            elementos.paciente,
-            opciones,
-            opciones.length ? "Selecciona un paciente" : "No hay pacientes disponibles",
-        );
-        elementos.paciente.dataset.opciones = JSON.stringify(opciones);
+        pacientesLista = opciones;
+        elementos.buscarPaciente.disabled = opciones.length === 0;
+        elementos.buscarPaciente.placeholder = opciones.length
+            ? "Busca por nombre o código"
+            : "No hay pacientes disponibles";
     }
 
     function cargarEjercicios(ejercicios) {
@@ -150,21 +230,11 @@
             return [normalizado];
         });
 
-        elementos.listaCatalogo.replaceChildren(...opciones.map((ejercicio) => {
-            const opcion = document.createElement("option");
-            opcion.value = ejercicio.nombre;
-            if (ejercicio.categoria) {
-                opcion.label = `${ejercicio.nombre} · ${ejercicio.categoria}`;
-            }
-            return opcion;
-        }));
         elementos.catalogo.disabled = false;
     }
 
     function obtenerPacienteSeleccionado() {
-        const paciente = JSON.parse(elementos.paciente.dataset.opciones || "[]")
-            .find((opcion) => opcion.value === elementos.paciente.value);
-        return paciente || null;
+        return pacientesLista.find((opcion) => opcion.value === elementos.paciente.value) || null;
     }
 
     function formatearFecha(fecha) {
@@ -441,7 +511,7 @@
         cargarEjercicios(leerLista(catalogo, "ejercicios", "Ejercicios"));
         catalogosListos = true;
 
-        const pacientesDisponibles = elementos.paciente.options.length - 1;
+        const pacientesDisponibles = pacientesLista.length;
         if (pacientesDisponibles === 0) {
             elementos.estadoCatalogos.textContent =
                 "No hay pacientes disponibles para asignar una rutina.";
@@ -513,6 +583,9 @@
             mostrarMensaje(textoExito);
             mostrarAviso(textoExito);
             elementos.formulario.reset();
+            elementos.paciente.value = "";
+            elementos.buscarPaciente.value = "";
+            elementos.buscarPaciente.setCustomValidity("");
             ejerciciosSeleccionados.splice(0);
             renderizarEjercicios();
             actualizarDetalleEjercicio();
@@ -541,7 +614,73 @@
             window.RehabTrackApi.cerrarSesion();
             window.location.replace("login.html");
         });
-        elementos.paciente.addEventListener("change", actualizarResumen);
+        // Buscador de pacientes: por nombre o por código.
+        crearAutocompletar({
+            input: elementos.buscarPaciente,
+            lista: elementos.sugerenciasPaciente,
+            obtener: (texto) => {
+                const busqueda = sinAcentos(texto.trim());
+                return pacientesLista.filter((p) =>
+                    !busqueda ||
+                    sinAcentos(p.nombre).includes(busqueda) ||
+                    sinAcentos(p.codigo).includes(busqueda));
+            },
+            renderizar: (item, p) => {
+                const nombre = document.createElement("strong");
+                nombre.textContent = p.nombre;
+                const codigo = document.createElement("small");
+                codigo.textContent = p.codigo;
+                item.append(nombre, codigo);
+            },
+            alElegir: (p) => {
+                elementos.paciente.value = p.value;
+                elementos.buscarPaciente.value = p.codigo ? `${p.nombre} · ${p.codigo}` : p.nombre;
+                elementos.buscarPaciente.setCustomValidity("");
+                actualizarResumen();
+            },
+            textoSinResultados: () => "Ningún paciente coincide con la búsqueda.",
+        });
+        elementos.buscarPaciente.addEventListener("input", () => {
+            // Al volver a escribir se descarta la selección anterior hasta elegir otra de la lista.
+            elementos.paciente.value = "";
+            elementos.buscarPaciente.setCustomValidity(
+                elementos.buscarPaciente.value.trim()
+                    ? "Elige un paciente de la lista de sugerencias."
+                    : "",
+            );
+            actualizarResumen();
+        });
+        // Sugerencias de ejercicios del catálogo (también se puede escribir uno nuevo).
+        crearAutocompletar({
+            input: elementos.catalogo,
+            lista: elementos.sugerenciasEjercicio,
+            obtener: (texto) => {
+                const busqueda = sinAcentos(texto.trim());
+                return [...ejerciciosCatalogo.values()].filter((e) =>
+                    !busqueda ||
+                    sinAcentos(e.nombre).includes(busqueda) ||
+                    sinAcentos(e.categoria).includes(busqueda));
+            },
+            renderizar: (item, e) => {
+                const nombre = document.createElement("strong");
+                nombre.textContent = e.nombre;
+                item.append(nombre);
+                if (e.categoria) {
+                    const categoria = document.createElement("small");
+                    categoria.textContent = e.categoria;
+                    item.append(categoria);
+                }
+            },
+            alElegir: (e) => {
+                elementos.catalogo.value = e.nombre;
+                actualizarDetalleEjercicio();
+                actualizarBotones();
+                elementos.botonAgregar.focus();
+            },
+            textoSinResultados: (texto) => texto.trim()
+                ? `Sin coincidencias: se agregará «${texto.trim()}» como ejercicio nuevo.`
+                : "",
+        });
         elementos.catalogo.addEventListener("input", () => {
             actualizarDetalleEjercicio();
             actualizarBotones();

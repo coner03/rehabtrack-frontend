@@ -2661,3 +2661,77 @@ html[data-tema="oscuro"] .tarjeta-rutina-movil.elemento-rutina-interactivo:focus
     font-size: 12px;
     opacity: 0.75;
 }
+
+/* Autocompletar de pacientes y ejercicios */
+.autocompletar {
+    position: relative;
+    width: 100%;
+}
+
+.lista-sugerencias {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    max-height: 260px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 40, 60, 0.18);
+}
+
+.lista-sugerencias[hidden] {
+    display: none;
+}
+
+.lista-sugerencias .sugerencia,
+.lista-sugerencias .sugerencia-vacia {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--color-texto);
+}
+
+.lista-sugerencias .sugerencia {
+    cursor: pointer;
+}
+
+.lista-sugerencias .sugerencia strong {
+    font-weight: 600;
+}
+
+.lista-sugerencias .sugerencia small {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: var(--color-secundario);
+}
+
+.lista-sugerencias .sugerencia:hover,
+.lista-sugerencias .sugerencia-activa {
+    background: rgba(0, 135, 126, 0.12);
+}
+
+.lista-sugerencias .sugerencia-vacia {
+    color: var(--color-secundario);
+    font-style: italic;
+}
+
+html[data-tema="oscuro"] .lista-sugerencias {
+    background: #162330;
+    border-color: #344653;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+html[data-tema="oscuro"] .lista-sugerencias .sugerencia:hover,
+html[data-tema="oscuro"] .lista-sugerencias .sugerencia-activa {
+    background: rgba(60, 201, 180, 0.16);
+}

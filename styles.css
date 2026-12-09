@@ -651,3 +651,40 @@ button.icono-campo {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* Aviso flotante de confirmación o error (registro) */
+.aviso-flotante {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: min(420px, calc(100vw - 40px));
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.aviso-flotante[hidden] {
+    display: none;
+}
+
+.aviso-flotante.aviso-exito {
+    background: #e3f8f3;
+    border-color: #3cc9b4;
+    color: #0b4a40;
+}
+
+.aviso-flotante.aviso-error {
+    background: #fdeceb;
+    border-color: #f0706a;
+    color: #8a1c14;
+}
+
+.mensaje-exito {
+    color: #0b7a66;
+    font-weight: 600;
+}

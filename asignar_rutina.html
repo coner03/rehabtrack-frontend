@@ -81,9 +81,11 @@
                                 <div class="campos-rutina campos-paciente-rutina">
                                     <div class="grupo-campo">
                                         <label for="paciente-rutina">Paciente <span aria-hidden="true">*</span></label>
-                                        <select id="paciente-rutina" name="IdPaciente" required disabled>
-                                            <option value="">Cargando pacientes...</option>
-                                        </select>
+                                        <div class="autocompletar">
+                                            <input id="buscar-paciente-rutina" type="text" autocomplete="off" placeholder="Busca por nombre o código" role="combobox" aria-expanded="false" aria-controls="sugerencias-paciente" disabled required>
+                                            <input id="paciente-rutina" name="IdPaciente" type="hidden">
+                                            <ul class="lista-sugerencias" id="sugerencias-paciente" role="listbox" hidden></ul>
+                                        </div>
                                     </div>
 
                                     <div class="grupo-campo">
@@ -128,8 +130,10 @@
                                 <div class="selector-agregar-ejercicio">
                                     <div class="grupo-campo selector-ejercicio">
                                         <label for="ejercicio-catalogo">Ejercicio</label>
-                                        <input id="ejercicio-catalogo" type="text" list="lista-ejercicios-catalogo" maxlength="120" autocomplete="off" placeholder="Escribe o elige un ejercicio" disabled>
-                                        <datalist id="lista-ejercicios-catalogo"></datalist>
+                                        <div class="autocompletar">
+                                            <input id="ejercicio-catalogo" type="text" maxlength="120" autocomplete="off" placeholder="Escribe o elige un ejercicio" role="combobox" aria-expanded="false" aria-controls="sugerencias-ejercicio" disabled>
+                                            <ul class="lista-sugerencias" id="sugerencias-ejercicio" role="listbox" hidden></ul>
+                                        </div>
                                         <small class="ayuda-ejercicio">Si el ejercicio no existe en el catálogo, se agregará automáticamente.</small>
                                     </div>
                                     <p class="detalle-ejercicio-seleccionado" id="detalle-ejercicio-seleccionado"></p>

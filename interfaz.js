@@ -46,6 +46,39 @@
         return datos;
     }
 
+    let temporizadorAviso = null;
+
+    function mostrarAviso(texto, esError = false) {
+        let aviso = document.querySelector("#aviso-formulario");
+        if (!aviso) {
+            aviso = document.createElement("div");
+            aviso.id = "aviso-formulario";
+            aviso.className = "aviso-flotante";
+            aviso.setAttribute("role", "alert");
+            document.body.append(aviso);
+        }
+        clearTimeout(temporizadorAviso);
+        aviso.textContent = texto;
+        aviso.classList.toggle("aviso-error", esError);
+        aviso.classList.toggle("aviso-exito", !esError);
+        aviso.hidden = false;
+        temporizadorAviso = setTimeout(() => {
+            aviso.hidden = true;
+        }, esError ? 8000 : 6000);
+    }
+
+    function restablecerFormulario(formulario) {
+        formulario.reset();
+        // Vuelve a ocultar las contraseñas que se hayan mostrado con el ojo.
+        formulario.querySelectorAll("[data-campo-contrasena]").forEach((boton) => {
+            const campo = document.getElementById(boton.dataset.campoContrasena);
+            if (campo) campo.type = "password";
+            boton.setAttribute("aria-pressed", "false");
+            boton.setAttribute("aria-label", "Mostrar contraseña");
+        });
+        formulario.elements.namedItem("confirmarContrasena")?.setCustomValidity("");
+    }
+
     function mostrarMensaje(formulario, mensaje, esError = false) {
         const destino = formulario.dataset.formulario === "registro"
             ? mensajeRegistro
@@ -57,6 +90,8 @@
 
         destino.textContent = mensaje;
         destino.classList.toggle("mensaje-error", esError);
+        destino.classList.toggle("mensaje-exito", !esError && Boolean(mensaje) &&
+            formulario.dataset.formulario === "registro");
     }
 
     function validarContrasenas() {
@@ -89,6 +124,14 @@
             return;
         }
 
+        const botonEnvio = formulario.querySelector("[type='submit']");
+        const textoBoton = botonEnvio?.textContent;
+        const esRegistro = formulario.dataset.formulario === "registro";
+        if (botonEnvio && esRegistro) {
+            botonEnvio.disabled = true;
+            botonEnvio.textContent = "Creando cuenta...";
+        }
+
         try {
             const esIngreso = formulario.dataset.formulario === "ingreso";
             const endpoint = esIngreso
@@ -99,11 +142,6 @@
                 body: prepararDatosJson(formulario),
                 authenticated: false,
             });
-            const mensaje =
-                typeof datosRespuesta?.mensaje === "string"
-                    ? datosRespuesta.mensaje
-                    : "La API respondió en formato JSON.";
-
             if (esIngreso) {
                 window.RehabTrackApi.guardarSesion(
                     datosRespuesta.sesion,
@@ -120,15 +158,23 @@
                 return;
             }
 
-            mostrarMensaje(formulario, mensaje);
+            const textoExito = "Cuenta creada correctamente. Ya puedes iniciar sesión con tu correo y contraseña.";
+            restablecerFormulario(formulario);
+            mostrarMensaje(formulario, textoExito);
+            mostrarAviso(textoExito);
         } catch (error) {
-            mostrarMensaje(
-                formulario,
-                error instanceof Error
-                    ? error.message
-                    : "No se pudo completar la solicitud.",
-                true,
-            );
+            const textoError = error instanceof Error
+                ? error.message
+                : "No se pudo completar la solicitud.";
+            mostrarMensaje(formulario, textoError, true);
+            if (formulario.dataset.formulario === "registro") {
+                mostrarAviso(textoError, true);
+            }
+        } finally {
+            if (botonEnvio && esRegistro) {
+                botonEnvio.disabled = false;
+                botonEnvio.textContent = textoBoton;
+            }
         }
     }
 
