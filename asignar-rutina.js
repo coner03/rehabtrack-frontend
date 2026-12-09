@@ -12,6 +12,8 @@
         duracion: document.querySelector("#duracion-rutina"),
         fechaInicio: document.querySelector("#fecha-inicio-rutina"),
         catalogo: document.querySelector("#ejercicio-catalogo"),
+        listaCatalogo: document.querySelector("#lista-ejercicios-catalogo"),
+        aviso: document.querySelector("#aviso-asignacion"),
         botonAgregar: document.querySelector("#boton-agregar-ejercicio"),
         botonGuardar: document.querySelector("#boton-guardar-rutina"),
         listaEjercicios: document.querySelector("#lista-ejercicios-rutina"),
@@ -33,13 +35,32 @@
 
     const ejerciciosSeleccionados = [];
     const ejerciciosCatalogo = new Map();
+    const ejerciciosPorNombre = new Map();
     let catalogosListos = false;
     let enviando = false;
     let indiceArrastrado = null;
 
+    let temporizadorAviso = null;
+
     function mostrarMensaje(texto, esError = false) {
         elementos.mensaje.textContent = texto;
         elementos.mensaje.classList.toggle("mensaje-error", esError);
+    }
+
+    // Aviso flotante visible aunque el usuario esté al final del formulario.
+    function mostrarAviso(texto, esError = false) {
+        clearTimeout(temporizadorAviso);
+        elementos.aviso.textContent = texto;
+        elementos.aviso.classList.toggle("aviso-error", esError);
+        elementos.aviso.classList.toggle("aviso-exito", !esError);
+        elementos.aviso.hidden = false;
+        temporizadorAviso = setTimeout(() => {
+            elementos.aviso.hidden = true;
+        }, esError ? 8000 : 5000);
+    }
+
+    function normalizarNombre(nombre) {
+        return nombre.trim().replace(/\s+/g, " ").toLocaleLowerCase("es");
     }
 
     function leerLista(datos, nombre, nombreAlterno) {
@@ -125,19 +146,19 @@
                 descripcion: typeof descripcion === "string" ? descripcion.trim() : "",
             };
             ejerciciosCatalogo.set(normalizado.id, normalizado);
-            return [{
-                value: normalizado.id,
-                label: normalizado.categoria
-                    ? `${normalizado.nombre} · ${normalizado.categoria}`
-                    : normalizado.nombre,
-            }];
+            ejerciciosPorNombre.set(normalizarNombre(normalizado.nombre), normalizado);
+            return [normalizado];
         });
 
-        crearOpciones(
-            elementos.catalogo,
-            opciones,
-            opciones.length ? "Selecciona un ejercicio" : "No hay ejercicios disponibles",
-        );
+        elementos.listaCatalogo.replaceChildren(...opciones.map((ejercicio) => {
+            const opcion = document.createElement("option");
+            opcion.value = ejercicio.nombre;
+            if (ejercicio.categoria) {
+                opcion.label = `${ejercicio.nombre} · ${ejercicio.categoria}`;
+            }
+            return opcion;
+        }));
+        elementos.catalogo.disabled = false;
     }
 
     function obtenerPacienteSeleccionado() {
@@ -209,7 +230,7 @@
         elementos.botonAgregar.disabled =
             enviando ||
             !catalogosListos ||
-            !ejerciciosCatalogo.has(elementos.catalogo.value);
+            !elementos.catalogo.value.trim();
         elementos.botonGuardar.disabled =
             enviando ||
             !catalogosListos ||
@@ -310,7 +331,9 @@
             const nombre = document.createElement("strong");
             nombre.textContent = ejercicio.Nombre;
             const detalle = document.createElement("small");
-            detalle.textContent = ejercicio.Categoria || ejercicio.Descripcion || "";
+            detalle.textContent = ejercicio.Nuevo
+                ? "Ejercicio nuevo (se agregará al catálogo)"
+                : ejercicio.Categoria || ejercicio.Descripcion || "";
             datos.append(nombre, detalle);
 
             const controles = document.createElement("div");
@@ -369,33 +392,44 @@
     }
 
     function agregarEjercicio() {
-        const ejercicio = ejerciciosCatalogo.get(elementos.catalogo.value);
-        if (!ejercicio) {
-            mostrarMensaje("Selecciona un ejercicio disponible del catálogo.", true);
+        const nombreEscrito = elementos.catalogo.value.trim().replace(/\s+/g, " ");
+        if (!nombreEscrito) {
+            mostrarMensaje("Escribe o elige el nombre de un ejercicio.", true);
             return;
         }
+        const clave = normalizarNombre(nombreEscrito);
         if (ejerciciosSeleccionados.some((seleccionado) =>
-            seleccionado.IdEjercicio === ejercicio.id)) {
+            normalizarNombre(seleccionado.Nombre) === clave)) {
             mostrarMensaje("Ese ejercicio ya está agregado a la rutina.", true);
             return;
         }
 
+        // Si existe en el catálogo se usa tal cual; si no, la API lo crea al asignar la rutina.
+        const existente = ejerciciosPorNombre.get(clave);
         ejerciciosSeleccionados.push({
-            IdEjercicio: ejercicio.id,
-            Nombre: ejercicio.nombre,
-            Categoria: ejercicio.categoria,
-            Descripcion: ejercicio.descripcion,
+            IdEjercicio: existente ? existente.id : null,
+            Nombre: existente ? existente.nombre : nombreEscrito,
+            Categoria: existente ? existente.categoria : "",
+            Descripcion: existente ? existente.descripcion : "",
+            Nuevo: !existente,
             Series: null,
             Repeticiones: null,
         });
+        elementos.catalogo.value = "";
+        actualizarDetalleEjercicio();
         mostrarMensaje("");
         renderizarEjercicios();
         actualizarResumen();
     }
 
     function actualizarDetalleEjercicio() {
-        const ejercicio = ejerciciosCatalogo.get(elementos.catalogo.value);
-        elementos.detalleEjercicio.textContent = ejercicio?.descripcion || "";
+        const texto = elementos.catalogo.value.trim();
+        const ejercicio = ejerciciosPorNombre.get(normalizarNombre(texto));
+        elementos.detalleEjercicio.textContent = ejercicio
+            ? ejercicio.descripcion
+            : texto
+                ? "Ejercicio nuevo: se agregará al catálogo al asignar la rutina."
+                : "";
     }
 
     async function cargarDatosIniciales() {
@@ -413,7 +447,7 @@
                 "No hay pacientes disponibles para asignar una rutina.";
         } else if (ejerciciosCatalogo.size === 0) {
             elementos.estadoCatalogos.textContent =
-                "El catálogo no contiene ejercicios disponibles.";
+                "El catálogo está vacío; puedes escribir ejercicios nuevos.";
         } else {
             elementos.estadoCatalogos.textContent =
                 "Pacientes y catálogo de ejercicios cargados.";
@@ -442,6 +476,7 @@
             !Number.isSafeInteger(ejercicio.Repeticiones) ||
             ejercicio.Repeticiones < 1)) {
             mostrarMensaje("Cada ejercicio debe tener series y repeticiones enteras mayores que cero.", true);
+            mostrarAviso("Cada ejercicio debe tener series y repeticiones enteras mayores que cero.", true);
             return;
         }
 
@@ -471,23 +506,23 @@
                 method: "POST",
                 body: solicitud,
             });
-            mostrarMensaje(
-                typeof respuesta?.mensaje === "string"
-                    ? respuesta.mensaje
-                    : "La API confirmó la asignación de la rutina.",
-            );
+            const pacienteAsignado = obtenerPacienteSeleccionado();
+            const textoExito = pacienteAsignado
+                ? `Rutina asignada correctamente a ${pacienteAsignado.nombre}.`
+                : "Rutina asignada correctamente.";
+            mostrarMensaje(textoExito);
+            mostrarAviso(textoExito);
             elementos.formulario.reset();
             ejerciciosSeleccionados.splice(0);
             renderizarEjercicios();
             actualizarDetalleEjercicio();
             actualizarResumen();
         } catch (error) {
-            mostrarMensaje(
-                error instanceof Error
-                    ? error.message
-                    : "No se pudo asignar la rutina.",
-                true,
-            );
+            const textoError = error instanceof Error && error.message
+                ? `No se pudo asignar la rutina: ${error.message}`
+                : "No se pudo asignar la rutina.";
+            mostrarMensaje(textoError, true);
+            mostrarAviso(textoError, true);
         } finally {
             enviando = false;
             elementos.botonGuardar.innerHTML = "<span aria-hidden=\"true\">✓</span> Asignar rutina";
@@ -507,9 +542,17 @@
             window.location.replace("login.html");
         });
         elementos.paciente.addEventListener("change", actualizarResumen);
-        elementos.catalogo.addEventListener("change", () => {
+        elementos.catalogo.addEventListener("input", () => {
             actualizarDetalleEjercicio();
             actualizarBotones();
+        });
+        elementos.catalogo.addEventListener("keydown", (evento) => {
+            if (evento.key === "Enter") {
+                evento.preventDefault();
+                if (!elementos.botonAgregar.disabled) {
+                    agregarEjercicio();
+                }
+            }
         });
         for (const campo of [
             elementos.diagnostico,
