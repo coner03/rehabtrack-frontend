@@ -164,33 +164,10 @@
     }
 
     function obtenerPorcentaje(rutina) {
-        const valor = leerCampo(
-            rutina,
-            "porcentajeProgreso",
-            "PorcentajeProgreso",
-            "progresoPorcentaje",
-            "ProgresoPorcentaje",
-        );
-        const progreso = leerCampo(rutina, "progreso", "Progreso");
-        const valorProgreso = leerCampo(
-            progreso,
-            "porcentaje",
-            "Porcentaje",
-            "porcentajeProgreso",
-            "PorcentajeProgreso",
-        );
-        const porcentajeApi = valor !== undefined ? valor : valorProgreso;
-        return typeof valor === "number" &&
-            Number.isFinite(valor) &&
-            valor >= 0 &&
-            valor <= 100
-            ? Number(valor.toFixed(1))
-            : typeof porcentajeApi === "number" &&
-                Number.isFinite(porcentajeApi) &&
-                porcentajeApi >= 0 &&
-                porcentajeApi <= 100
-                ? Number(porcentajeApi.toFixed(1))
-                : null;
+        const progreso = leerCampo(rutina, "Progreso", "progreso");
+        const valor = leerCampo(progreso, "porcentaje", "Porcentaje");
+        return typeof valor === "number" && Number.isFinite(valor) && valor >= 0 && valor <= 100
+            ? Number(valor.toFixed(1)) : null;
     }
 
     function crearContenidoProgreso(rutina) {

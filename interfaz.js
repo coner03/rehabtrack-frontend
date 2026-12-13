@@ -158,7 +158,7 @@
                 return;
             }
 
-            const textoExito = "Cuenta creada correctamente. Ya puedes iniciar sesión con tu correo y contraseña.";
+            const textoExito = datosRespuesta?.mensaje || "Solicitud recibida. Confirma tu correo y espera la aprobación del equipo de RehabTrack.";
             restablecerFormulario(formulario);
             mostrarMensaje(formulario, textoExito);
             mostrarAviso(textoExito);

@@ -137,10 +137,10 @@
                                     <div class="grupo-campo selector-ejercicio">
                                         <label for="ejercicio-catalogo">Ejercicio</label>
                                         <div class="autocompletar">
-                                            <input id="ejercicio-catalogo" type="text" maxlength="120" autocomplete="off" placeholder="Escribe o elige un ejercicio" role="combobox" aria-expanded="false" aria-controls="sugerencias-ejercicio" disabled>
+                                            <input id="ejercicio-catalogo" type="text" maxlength="120" autocomplete="off" placeholder="Busca un ejercicio" role="combobox" aria-expanded="false" aria-controls="sugerencias-ejercicio" disabled>
                                             <ul class="lista-sugerencias" id="sugerencias-ejercicio" role="listbox" hidden></ul>
                                         </div>
-                                        <small class="ayuda-ejercicio">Si el ejercicio no existe en el catálogo, se agregará automáticamente.</small>
+                                        <small class="ayuda-ejercicio">Selecciona un ejercicio del catálogo y define el lado en cada pauta.</small>
                                     </div>
                                     <p class="detalle-ejercicio-seleccionado" id="detalle-ejercicio-seleccionado"></p>
                                 </div>
@@ -166,7 +166,7 @@
 
                                     <div class="grupo-campo">
                                         <label for="duracion-rutina">Duración (días) <span aria-hidden="true">*</span></label>
-                                        <input id="duracion-rutina" name="DuracionDias" type="number" min="1" step="1" required>
+                                        <input id="duracion-rutina" name="DuracionDias" type="number" min="1" max="365" step="1" required>
                                     </div>
 
                                     <div class="grupo-campo">

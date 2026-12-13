@@ -98,37 +98,33 @@
 
     function mostrarProgreso(rutina) {
         const sesiones = leerCampo(rutina, "Sesiones", "sesiones");
-        // Total de sesiones = días de duración × veces al día (igual que la API y la lista).
+        // El servidor decide qué sesiones acreditan progreso (incluidos los históricos).
         const progresoApi = leerCampo(rutina, "Progreso", "progreso");
-        const totalApi = leerCampo(progresoApi, "total", "Total");
-        const dias = Number(leerCampo(rutina, "DuracionDias", "duracionDias"));
-        const vecesPorDia = Number(leerCampo(rutina, "Frecuencia", "frecuencia"));
-        const total = Number.isSafeInteger(totalApi) && totalApi > 0
-            ? totalApi
-            : dias * (Number.isSafeInteger(vecesPorDia) && vecesPorDia > 0 ? vecesPorDia : 1);
-        if (!Array.isArray(sesiones) || !Number.isSafeInteger(total) || total < 1) {
+        const total = leerCampo(progresoApi, "total", "Total");
+        const registradas = leerCampo(progresoApi, "completadas", "Completadas");
+        const porcentaje = leerCampo(progresoApi, "porcentaje", "Porcentaje");
+        if (!Number.isSafeInteger(total) || total < 1 ||
+            !Number.isSafeInteger(registradas) || registradas < 0 ||
+            typeof porcentaje !== "number" || !Number.isFinite(porcentaje) || porcentaje < 0 || porcentaje > 100) {
             elementos.sesionesProgreso.textContent = "Sin datos disponibles";
             elementos.porcentajeProgreso.textContent = "—";
             elementos.pendientesProgreso.textContent = "";
+            elementos.anilloProgreso.style.setProperty("--porcentaje", "0");
             elementos.anilloProgreso.setAttribute("aria-label", "Progreso no disponible");
-            elementos.ultimaSesion.textContent = "◷ Última sesión: sin registro";
-            return;
+        } else {
+            elementos.anilloProgreso.style.setProperty("--porcentaje", String(porcentaje));
+            elementos.anilloProgreso.setAttribute(
+                "aria-label",
+                `${porcentaje}% de progreso de la rutina`,
+            );
+            elementos.porcentajeProgreso.textContent = `${porcentaje}%`;
+            elementos.sesionesProgreso.textContent = `${registradas} de ${total}`;
+            const pendientes = Math.max(0, total - registradas);
+            elementos.pendientesProgreso.textContent =
+                `${pendientes} ${pendientes === 1 ? "sesión pendiente" : "sesiones pendientes"}`;
         }
 
-        const registradas = sesiones.length;
-        const porcentaje = Math.min(100, Math.round((registradas / total) * 100));
-        elementos.anilloProgreso.style.setProperty("--porcentaje", String(porcentaje));
-        elementos.anilloProgreso.setAttribute(
-            "aria-label",
-            `${porcentaje}% de progreso de la rutina`,
-        );
-        elementos.porcentajeProgreso.textContent = `${porcentaje}%`;
-        elementos.sesionesProgreso.textContent = `${registradas} de ${total}`;
-        const pendientes = Math.max(0, total - registradas);
-        elementos.pendientesProgreso.textContent =
-            `${pendientes} ${pendientes === 1 ? "sesión pendiente" : "sesiones pendientes"}`;
-
-        const ultimaFecha = sesiones
+        const ultimaFecha = (Array.isArray(sesiones) ? sesiones : [])
             .map((sesion) => leerCampo(sesion, "FechaRegistro", "fechaRegistro"))
             .filter((fecha) => typeof fecha === "string")
             .sort()
@@ -179,12 +175,14 @@
             if (typeof categoria === "string" && categoria.trim()) {
                 textos.append(crearElemento("small", "", categoria.trim()));
             }
+            const lado = leerCampo(ejercicio, "Lateralidad", "lateralidad");
+            textos.append(crearElemento("small", "", lado === "derecha" ? "Derecha" : lado === "izquierda" ? "Izquierda" : "Lado sin definir"));
             datos.append(marca, textos);
 
             const series = leerCampo(ejercicio, "Series", "series");
             const repeticiones = leerCampo(ejercicio, "Repeticiones", "repeticiones");
             const pauta = Number.isSafeInteger(series) && Number.isSafeInteger(repeticiones)
-                ? `${series} ${series === 1 ? "serie" : "series"} · ${repeticiones} ${repeticiones === 1 ? "repetición" : "repeticiones"}`
+                ? `${series} ${series === 1 ? "serie" : "series"} · ${repeticiones} ${repeticiones === 1 ? "repetición" : "repeticiones"} / serie`
                 : "Pauta no disponible";
             fila.append(datos, crearElemento("span", "pauta-ejercicio-detalle", pauta));
             elementos.ejercicios.append(fila);
@@ -293,6 +291,7 @@
                 `rutinas/${encodeURIComponent(id)}`,
             );
             mostrarRutina(rutina, idProfesional);
+            window.RehabTrackAnalytics?.iniciar(rutina);
         } catch (error) {
             if (!window.RehabTrackApi.obtenerToken()) {
                 window.location.replace("login.html");
