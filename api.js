@@ -2,9 +2,11 @@
     "use strict";
 
     const apiBaseUrl = window.REHABTRACK_API_URL;
-    const accessTokenKey = "rehabtrackAccessToken";
-    const userIdKey = "rehabtrackUserId";
-    const professionalProfileKey = "rehabtrackProfessionalProfile";
+    // No reutilizar sesiones almacenadas para Render al trabajar con la API local.
+    const sufijoSesion = apiBaseUrl.startsWith("http://127.0.0.1:3000/") ? ":local" : "";
+    const accessTokenKey = `rehabtrackAccessToken${sufijoSesion}`;
+    const userIdKey = `rehabtrackUserId${sufijoSesion}`;
+    const professionalProfileKey = `rehabtrackProfessionalProfile${sufijoSesion}`;
 
     if (typeof apiBaseUrl !== "string" || !apiBaseUrl.trim()) {
         throw new Error("Falta configurar la URL de la API de RehabTrack.");
@@ -24,7 +26,7 @@
             localStorage.getItem(userIdKey);
     }
 
-    function guardarPerfilProfesional(perfil, persistente) {
+    function guardarPerfilProfesional(perfil, persistente = Boolean(localStorage.getItem(accessTokenKey))) {
         if (!perfil || typeof perfil !== "object") {
             return;
         }

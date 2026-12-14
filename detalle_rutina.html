@@ -13,6 +13,9 @@
     <script src="api.js" defer></script>
     <script src="navegacion-movil.js" defer></script>
     <script src="perfil-profesional.js" defer></script>
+    <link rel="stylesheet" href="analytics.css">
+    <script src="analytics-datos.js" defer></script>
+    <script src="analytics.js" defer></script>
     <script src="detalle-rutina.js" defer></script>
 </head>
 <body class="pagina-panel pagina-detalle-rutina">
@@ -139,7 +142,7 @@
                         <p class="ultima-sesion-detalle" id="ultima-sesion-detalle">
                             <span aria-hidden="true">◷</span> Última sesión: sin registro
                         </p>
-                        <p class="nota-progreso-detalle">El avance se calcula con las sesiones registradas para esta rutina.</p>
+                        <p class="nota-progreso-detalle">El avance confirmado por la API incluye las sesiones completadas y los registros históricos compatibles.</p>
                     </section>
                 </div>
 
@@ -159,6 +162,48 @@
                         <div id="lista-ejercicios-detalle" aria-live="polite">
                             <p class="estado-vacio-detalle">Cargando ejercicios...</p>
                         </div>
+                    </div>
+                </section>
+
+                <section id="rt-a-panel" class="tarjeta-detalle-rutina rt-analytics" aria-labelledby="rt-a-titulo" hidden>
+                    <header class="rt-a-header">
+                        <div><span class="rt-a-kicker">REHABTRACK ANALYTICS</span><h2 id="rt-a-titulo">Analítica de rehabilitación</h2><p>Resultados sincronizados de la rutina · seguimiento descriptivo</p></div>
+                        <button type="button" id="rt-a-recargar" class="rt-a-button">Actualizar resultados</button>
+                    </header>
+                    <div class="rt-a-historial">
+                        <h3>Historial de sesiones</h3><p id="rt-a-historial"></p>
+                        <div class="rt-a-filtros">
+                            <label>Sesión registrada<select id="rt-a-sesion" disabled></select></label>
+                            <label>Ejercicio y lateralidad<select id="rt-a-ejercicio" disabled></select></label>
+                        </div>
+                        <p id="rt-a-estado" role="status" aria-live="polite"></p>
+                    </div>
+                    <div class="rt-a-grid-kpi">
+                        <div class="rt-a-kpi"><span>Progreso de la rutina</span><strong id="rt-a-progreso">—</strong><small>Confirmado por la API</small></div>
+                        <div class="rt-a-kpi"><span>Repeticiones</span><strong id="rt-a-reps">—</strong><small>Ejercicio seleccionado</small></div>
+                        <div class="rt-a-kpi"><span>Series</span><strong id="rt-a-series-kpi">—</strong><small>Ejercicio seleccionado</small></div>
+                    </div>
+                    <div id="rt-a-resultados" hidden>
+                        <header class="rt-a-subheader"><h3 id="rt-a-ejercicio-titulo"></h3><p id="rt-a-ejercicio-estado"></p></header>
+                        <section class="rt-a-card" aria-labelledby="rt-a-titulo-curva">
+                            <h3 id="rt-a-titulo-curva">Evolución angular</h3>
+                            <div class="rt-a-leyenda"><span><i class="rt-a-marca"></i> Ángulo medido</span><span><i class="rt-a-marca rt-a-marca-objetivo"></i> <span id="rt-a-leyenda-objetivo"></span></span></div>
+                            <div id="rt-a-grafica" class="rt-a-grafica"></div>
+                            <p id="rt-a-nominal"></p><p id="rt-a-metodo"></p><p>Los huecos indican mediciones no disponibles; no se interpolan. El tiempo activo excluye pausas y descansos.</p>
+                        </section>
+                        <div class="rt-a-grid-kpi">
+                            <div class="rt-a-kpi"><span>Ángulo mínimo</span><strong id="rt-a-min">—</strong></div>
+                            <div class="rt-a-kpi"><span>Ángulo máximo</span><strong id="rt-a-max">—</strong></div>
+                            <div class="rt-a-kpi"><span>Ángulo promedio</span><strong id="rt-a-promedio">—</strong></div>
+                        </div>
+                        <section class="rt-a-card" aria-labelledby="rt-a-titulo-calidad">
+                            <h3 id="rt-a-titulo-calidad">Calidad de las mediciones</h3><div class="rt-a-quality"><strong id="rt-a-calidad">—</strong><span id="rt-a-muestras"></span></div>
+                            <progress id="rt-a-barra-calidad" max="100" value="0" aria-label="Porcentaje de muestras válidas"></progress>
+                            <p>Proporción de muestras aceptadas por el evaluador; no representa exactitud clínica ni calidad del movimiento.</p>
+                        </section>
+                        <section class="rt-a-card"><h3>Detalle por serie</h3><p id="rt-a-sin-series" hidden>No hay series registradas.</p><div class="rt-a-scroll" id="rt-a-series-tabla"><table><thead><tr><th scope="col">Serie</th><th scope="col">Repeticiones</th><th scope="col">Tiempo activo</th><th scope="col">Estado</th></tr></thead><tbody id="rt-a-series"></tbody></table></div></section>
+                        <section class="rt-a-card"><h3>Comparación de resultados</h3><label>Comparar con sesión anterior<select id="rt-a-comparar" disabled></select></label><p id="rt-a-comparacion" role="status" aria-live="polite"></p><div id="rt-a-tabla-comparacion" class="rt-a-scroll"></div></section>
+                        <p class="rt-a-nota">Información de apoyo al seguimiento profesional. No constituye una evaluación clínica validada ni un diagnóstico automático.</p>
                     </div>
                 </section>
             </div>

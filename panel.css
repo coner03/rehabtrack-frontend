@@ -2882,3 +2882,17 @@ html[data-tema="oscuro"] .boton-menu-movil {
         border-bottom-color: #2b3d49;
     }
 }
+
+/* Lateralidad: un control adicional sin ampliar las columnas de la tarjeta. */
+.formulario-rutina .parametros-ejercicio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.formulario-rutina .parametros-ejercicio .lateralidad-ejercicio {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+    min-height: 30px;
+    padding: 4px 6px;
+    font-size: 12px;
+}

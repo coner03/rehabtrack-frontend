@@ -35,10 +35,14 @@
         resumenFechasFormulario: document.querySelector("#resumen-fechas"),
     };
 
+    const movimientosCompatibles = new Set(["codo", "rodilla", "cadera", "tobillo", "hombro", "tronco"]);
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const enteroMotor = (valor) => Number.isSafeInteger(valor) && valor >= 1 && valor <= 100;
     const ejerciciosSeleccionados = [];
     let pacientesLista = [];
     const ejerciciosCatalogo = new Map();
     const ejerciciosPorNombre = new Map();
+    let ejercicioElegido = null;
     let catalogosListos = false;
     let enviando = false;
     let indiceArrastrado = null;
@@ -206,13 +210,16 @@
     }
 
     function cargarEjercicios(ejercicios) {
-        const opciones = ejercicios.flatMap((ejercicio) => {
+        ejerciciosCatalogo.clear();
+        ejerciciosPorNombre.clear();
+        ejercicios.flatMap((ejercicio) => {
             const id = ejercicio?.IdEjercicio ?? ejercicio?.idEjercicio;
             const nombre = ejercicio?.Nombre ?? ejercicio?.nombre;
             const categoria = ejercicio?.Categoria ?? ejercicio?.categoria;
             const descripcion = ejercicio?.Descripcion ?? ejercicio?.descripcion;
             if (
-                (typeof id !== "string" && typeof id !== "number") ||
+                !movimientosCompatibles.has(ejercicio?.ClaveMovimiento) ||
+                typeof id !== "string" || !uuid.test(id) ||
                 typeof nombre !== "string" ||
                 !nombre.trim()
             ) {
@@ -226,11 +233,25 @@
                 descripcion: typeof descripcion === "string" ? descripcion.trim() : "",
             };
             ejerciciosCatalogo.set(normalizado.id, normalizado);
-            ejerciciosPorNombre.set(normalizarNombre(normalizado.nombre), normalizado);
+            const clave = normalizarNombre(normalizado.nombre);
+            // Si existen nombres iguales, exigir seleccionar una sugerencia concreta.
+            ejerciciosPorNombre.set(clave, ejerciciosPorNombre.has(clave) ? null : normalizado);
             return [normalizado];
         });
 
-        elementos.catalogo.disabled = false;
+        elementos.catalogo.disabled = ejerciciosCatalogo.size === 0;
+    }
+
+    function obtenerEjercicioCatalogo() {
+        const clave = normalizarNombre(elementos.catalogo.value);
+        if (ejercicioElegido && normalizarNombre(ejercicioElegido.nombre) === clave) return ejercicioElegido;
+        return ejerciciosPorNombre.get(clave) || null;
+    }
+
+    function pautaValida(ejercicio) {
+        return ejerciciosCatalogo.has(ejercicio.IdEjercicio) &&
+            ["derecha", "izquierda"].includes(ejercicio.Lateralidad) &&
+            enteroMotor(ejercicio.Series) && enteroMotor(ejercicio.Repeticiones);
     }
 
     function obtenerPacienteSeleccionado() {
@@ -300,17 +321,15 @@
         elementos.botonAgregar.disabled =
             enviando ||
             !catalogosListos ||
-            !elementos.catalogo.value.trim();
+            ejerciciosSeleccionados.length >= 100 ||
+            !obtenerEjercicioCatalogo();
         elementos.botonGuardar.disabled =
             enviando ||
             !catalogosListos ||
             !elementos.paciente.value ||
             ejerciciosSeleccionados.length === 0 ||
-            ejerciciosSeleccionados.some((ejercicio) =>
-                !Number.isSafeInteger(ejercicio.Series) ||
-                ejercicio.Series < 1 ||
-                !Number.isSafeInteger(ejercicio.Repeticiones) ||
-                ejercicio.Repeticiones < 1) ||
+            ejerciciosSeleccionados.length > 100 ||
+            ejerciciosSeleccionados.some((ejercicio) => !pautaValida(ejercicio)) ||
             !elementos.formulario.checkValidity();
     }
 
@@ -401,13 +420,27 @@
             const nombre = document.createElement("strong");
             nombre.textContent = ejercicio.Nombre;
             const detalle = document.createElement("small");
-            detalle.textContent = ejercicio.Nuevo
-                ? "Ejercicio nuevo (se agregará al catálogo)"
-                : ejercicio.Categoria || ejercicio.Descripcion || "";
+            detalle.textContent = ejercicio.Categoria || ejercicio.Descripcion || "";
             datos.append(nombre, detalle);
 
             const controles = document.createElement("div");
             controles.className = "parametros-ejercicio";
+            const lado = document.createElement("select");
+            lado.className = "lateralidad-ejercicio";
+            lado.setAttribute("aria-label", `Lateralidad de ${ejercicio.Nombre} (${indice + 1})`);
+            lado.required = true;
+            for (const [valor, texto] of [["", "Selecciona el lado"], ["derecha", "Derecha"], ["izquierda", "Izquierda"]]) {
+                const opcion = document.createElement("option");
+                opcion.value = valor;
+                opcion.textContent = texto;
+                lado.append(opcion);
+            }
+            lado.value = ejercicio.Lateralidad;
+            lado.addEventListener("change", () => {
+                ejercicio.Lateralidad = lado.value;
+                actualizarBotones();
+            });
+            controles.append(lado);
             for (const parametro of [
                 { campo: "Repeticiones", etiqueta: "repeticiones", sufijo: "repeticiones" },
                 { campo: "Series", etiqueta: "series", sufijo: "series" },
@@ -421,6 +454,7 @@
                 const input = document.createElement("input");
                 input.type = "number";
                 input.min = "1";
+                input.max = "100";
                 input.step = "1";
                 input.value =
                     Number.isSafeInteger(ejercicio[parametro.campo])
@@ -462,29 +496,22 @@
     }
 
     function agregarEjercicio() {
-        const nombreEscrito = elementos.catalogo.value.trim().replace(/\s+/g, " ");
-        if (!nombreEscrito) {
-            mostrarMensaje("Escribe o elige el nombre de un ejercicio.", true);
+        const existente = obtenerEjercicioCatalogo();
+        if (!catalogosListos || enviando || !existente || ejerciciosSeleccionados.length >= 100) {
+            mostrarMensaje("Selecciona un ejercicio compatible del catálogo (máximo 100).", true);
             return;
         }
-        const clave = normalizarNombre(nombreEscrito);
-        if (ejerciciosSeleccionados.some((seleccionado) =>
-            normalizarNombre(seleccionado.Nombre) === clave)) {
-            mostrarMensaje("Ese ejercicio ya está agregado a la rutina.", true);
-            return;
-        }
-
-        // Si existe en el catálogo se usa tal cual; si no, la API lo crea al asignar la rutina.
-        const existente = ejerciciosPorNombre.get(clave);
+        // Cada fila es una prescripción independiente; permite el mismo movimiento en ambos lados.
         ejerciciosSeleccionados.push({
-            IdEjercicio: existente ? existente.id : null,
-            Nombre: existente ? existente.nombre : nombreEscrito,
-            Categoria: existente ? existente.categoria : "",
-            Descripcion: existente ? existente.descripcion : "",
-            Nuevo: !existente,
+            IdEjercicio: existente.id,
+            Nombre: existente.nombre,
+            Categoria: existente.categoria,
+            Descripcion: existente.descripcion,
+            Lateralidad: "",
             Series: null,
             Repeticiones: null,
         });
+        ejercicioElegido = null;
         elementos.catalogo.value = "";
         actualizarDetalleEjercicio();
         mostrarMensaje("");
@@ -494,11 +521,11 @@
 
     function actualizarDetalleEjercicio() {
         const texto = elementos.catalogo.value.trim();
-        const ejercicio = ejerciciosPorNombre.get(normalizarNombre(texto));
+        const ejercicio = obtenerEjercicioCatalogo();
         elementos.detalleEjercicio.textContent = ejercicio
             ? ejercicio.descripcion
             : texto
-                ? "Ejercicio nuevo: se agregará al catálogo al asignar la rutina."
+                ? "Selecciona un ejercicio compatible de las sugerencias."
                 : "";
     }
 
@@ -517,7 +544,7 @@
                 "No hay pacientes disponibles para asignar una rutina.";
         } else if (ejerciciosCatalogo.size === 0) {
             elementos.estadoCatalogos.textContent =
-                "El catálogo está vacío; puedes escribir ejercicios nuevos.";
+                "No hay ejercicios compatibles disponibles.";
         } else {
             elementos.estadoCatalogos.textContent =
                 "Pacientes y catálogo de ejercicios cargados.";
@@ -528,6 +555,7 @@
     async function enviarFormulario(evento) {
         evento.preventDefault();
         mostrarMensaje("");
+        if (enviando || !catalogosListos) return;
 
         const idProfesional = window.RehabTrackApi.obtenerIdUsuario();
         if (!idProfesional) {
@@ -540,18 +568,15 @@
         if (!elementos.formulario.reportValidity()) {
             return;
         }
-        if (ejerciciosSeleccionados.some((ejercicio) =>
-            !Number.isSafeInteger(ejercicio.Series) ||
-            ejercicio.Series < 1 ||
-            !Number.isSafeInteger(ejercicio.Repeticiones) ||
-            ejercicio.Repeticiones < 1)) {
-            mostrarMensaje("Cada ejercicio debe tener series y repeticiones enteras mayores que cero.", true);
-            mostrarAviso("Cada ejercicio debe tener series y repeticiones enteras mayores que cero.", true);
+        if (!obtenerPacienteSeleccionado() || !ejerciciosSeleccionados.length ||
+            ejerciciosSeleccionados.length > 100 || ejerciciosSeleccionados.some((e) => !pautaValida(e))) {
+            const aviso = "Selecciona paciente, ejercicio, lateralidad, series y repeticiones válidas (1 a 100).";
+            mostrarMensaje(aviso, true);
+            mostrarAviso(aviso, true);
             return;
         }
 
         const solicitud = {
-            IdProfesional: idProfesional,
             IdPaciente: elementos.paciente.value,
             Nombre: elementos.nombreRutina.value.trim(),
             Diagnostico: elementos.diagnostico.value.trim(),
@@ -560,8 +585,8 @@
             DuracionDias: Number(elementos.duracion.value),
             FechaInicio: elementos.fechaInicio.value,
             Ejercicios: ejerciciosSeleccionados.map((ejercicio, indice) => ({
-                Nombre: ejercicio.Nombre,
-                ...(ejercicio.Categoria ? { Categoria: ejercicio.Categoria } : {}),
+                IdEjercicio: ejercicio.IdEjercicio,
+                Lateralidad: ejercicio.Lateralidad,
                 Series: ejercicio.Series,
                 Repeticiones: ejercicio.Repeticiones,
                 Orden: indice + 1,
@@ -587,6 +612,7 @@
             elementos.buscarPaciente.value = "";
             elementos.buscarPaciente.setCustomValidity("");
             ejerciciosSeleccionados.splice(0);
+            ejercicioElegido = null;
             renderizarEjercicios();
             actualizarDetalleEjercicio();
             actualizarResumen();
@@ -650,7 +676,7 @@
             );
             actualizarResumen();
         });
-        // Sugerencias de ejercicios del catálogo (también se puede escribir uno nuevo).
+        // Solo sugerencias de ejercicios compatibles con el motor.
         crearAutocompletar({
             input: elementos.catalogo,
             lista: elementos.sugerenciasEjercicio,
@@ -672,16 +698,18 @@
                 }
             },
             alElegir: (e) => {
+                ejercicioElegido = e;
                 elementos.catalogo.value = e.nombre;
                 actualizarDetalleEjercicio();
                 actualizarBotones();
                 elementos.botonAgregar.focus();
             },
             textoSinResultados: (texto) => texto.trim()
-                ? `Sin coincidencias: se agregará «${texto.trim()}» como ejercicio nuevo.`
+                ? "Sin coincidencias en el catálogo compatible."
                 : "",
         });
         elementos.catalogo.addEventListener("input", () => {
+            ejercicioElegido = null;
             actualizarDetalleEjercicio();
             actualizarBotones();
         });

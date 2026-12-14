@@ -73,10 +73,7 @@
             );
             const perfil = respuesta?.profesional || respuesta;
             mostrarPerfil(perfil);
-            window.RehabTrackApi.guardarPerfilProfesional(
-                perfil,
-                Boolean(localStorage.getItem("rehabtrackAccessToken")),
-            );
+            window.RehabTrackApi.guardarPerfilProfesional(perfil);
         } catch {
             // Conserva el perfil ya guardado o el estado neutral si la API no lo ofrece.
         }
